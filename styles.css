@@ -1,10 +1,19 @@
 body {
-  background-image: url("images/bg.png");
+  background-image: url("images/bg_tile.png");
+  cursor:
+    url(images/hand_cursor_128.png) 96 0,
+    pointer;
+}
+
+a {
+  cursor: inherit;
 }
 
 .control-grid {
-  width: 1024px;
+  max-width: 1200px;
+  max-height: 100vh;
   margin: 60px auto;
+  padding: 1rem;
 }
 
 .control-row-1 {
@@ -16,7 +25,6 @@ body {
   display: flex;
   gap: 40px;
   margin-top: 20px;
-  justify-content: flex-end;
 }
 
 .control-row-3 {
@@ -63,6 +71,8 @@ img {
   text-align: center;
   font-size: 0.8rem;
   background-color: black;
+  font-family: "Special Elite", cursive;
+  padding: 4px 4px 2px 4px;
 }
 
 .component {
@@ -70,13 +80,12 @@ img {
 }
 
 .display {
-  height: 600px;
 }
 
 .display-content {
   position: absolute;
   bottom: 0px;
-  top: 200px;
+  top: 10%;
   left: 0;
   width: 100%;
   color: white;
@@ -87,32 +96,32 @@ img {
 }
 
 .rocket-overlay {
-  position: absolute;
-  top: 14%;
-  left: 5%;
-  bottom: 20%;
-  right: 5%;
-  background-color: rgba(0, 0, 0, 0.8);
+  /* position: absolute; */
+  /* top: 14%; */
+  /* left: 5%; */
+  /* bottom: 20%; */
+  /* right: 5%; */
+  /* background-color: rgba(0, 0, 0, 0.8); */
 }
 
 .sensors-overlay {
-  position: absolute;
-  top: 10%;
-  left: 25%;
-  bottom: 18%;
-  right: 30%;
-  border-radius: 20px;
-  background-color: rgba(0, 0, 0, 0.8);
+  /* position: absolute; */
+  /* top: 10%; */
+  /* left: 25%; */
+  /* bottom: 18%; */
+  /* right: 30%; */
+  /* border-radius: 20px; */
+  /* background-color: rgba(0, 0, 0, 0.8); */
 }
 
 .surface-overlay {
-  position: absolute;
-  top: 20%;
-  left: 20%;
-  bottom: 20%;
-  right: 18%;
-  border-radius: 50%;
-  background-color: rgba(0, 0, 0, 0.8);
+  /* position: absolute; */
+  /* top: 20%; */
+  /* left: 20%; */
+  /* bottom: 20%; */
+  /* right: 18%; */
+  /* border-radius: 50%; */
+  /* background-color: rgba(0, 0, 0, 0.8); */
 }
 
 .display-overlay {
@@ -132,7 +141,14 @@ img {
 }
 
 .nav-button {
-  width: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-button-active {
+  transform: rotate(180deg);
 }
 
 .nav-label {
@@ -141,6 +157,8 @@ img {
   text-align: center;
   font-size: 0.8rem;
   background-color: black;
+  font-family: "Special Elite", cursive;
+  padding: 4px 4px 2px 4px;
 }
 
 .logo {

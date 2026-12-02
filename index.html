@@ -24,6 +24,13 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="./styles.css" />
 
     <!-- Hides Alpine-controlled elements until Alpine has loaded -->
@@ -45,31 +52,37 @@
   </head>
   <body>
     <div
-      x-data="{ rocket: false, sensors: false, surface: false, display: true, page: location.hash.slice(1) || 'main' }"
+      x-data="{ rocket: false, sensors: false, surface: false, display: true, page: location.hash.slice(1) === '' ? 'home' : location.hash.slice(1) }"
       class="control-grid"
       x-cloak
       @hashchange.window="page = location.hash.slice(1) || 'main'"
     >
       <div class="control-row-1">
         <div class="rocket component">
-          <img src="images/rocket.png" alt="Rocket" />
+          <img src="images/top_left_panel_full.gif" alt="Rocket" />
           <div class="rocket-overlay" x-show="!rocket"></div>
         </div>
 
         <div class="gauge component">
-          <img src="images/gauge.png" alt="Gauge" />
+          <img src="images/gauge_full.gif" alt="Gauge" />
           <div class="sensors-overlay" x-show="!sensors"></div>
         </div>
 
         <div class="surface component">
-          <img src="images/heart.png" alt="Surface" />
+          <img src="images/dial.png" alt="Surface" />
           <div class="surface-overlay" x-show="!surface"></div>
         </div>
       </div>
 
       <div class="control-row-2">
+        <div class="wires component">
+          <!-- <img src="images/wire_panel.webp" alt="Wires" /> -->
+          <!-- <img src="images/wire_panel_static.png" alt="Wires" /> -->
+          <img src="images/wire_grid_panel.png" alt="Wires" />
+        </div>
+
         <div class="display component">
-          <img src="images/display.png" alt="Display" />
+          <img src="images/main_panel.png" alt="Display" />
 
           <div class="display-overlay" x-show="!display"></div>
 
@@ -77,27 +90,50 @@
             <div x-show="page === 'home'">Main</div>
             <div x-show="page === 'music'">Music</div>
             <div x-show="page === 'shows'">Shows</div>
+            <div x-show="page === 'social'">Social</div>
           </div>
         </div>
 
         <div class="nav">
           <a href="#home" class="nav-button">
-            <img src="images/toggle-green.png" alt="Home Button" />
+            <img
+              src="images/button_green.png"
+              alt="Home Button"
+              :class="{ 'nav-button-active': page === 'home' }"
+            />
             <div class="nav-label">Main</div>
           </a>
 
           <a href="#music" class="nav-button">
-            <img src="images/toggle-green.png" alt="About Button" />
+            <img
+              src="images/button_cream.png"
+              alt="About Button"
+              :class="{ 'nav-button-active': page === 'music' }"
+            />
             <div class="nav-label">Music</div>
           </a>
 
           <a href="#shows" class="nav-button">
-            <img src="images/toggle-orange.png" alt="Contact Button" />
+            <img
+              src="images/button_orange.png"
+              alt="Contact Button"
+              :class="{ 'nav-button-active': page === 'shows' }"
+            />
             <div class="nav-label">Shows</div>
+          </a>
+
+          <a href="#social" class="nav-button">
+            <img
+              src="images/button_yellow.png"
+              alt="Contact Button"
+              :class="{ 'nav-button-active': page === 'social' }"
+            />
+            <div class="nav-label">Social</div>
           </a>
         </div>
       </div>
 
+      <!--
       <div class="control-row-3">
         <div class="toggles">
           <label class="toggle">
@@ -143,6 +179,7 @@
 
         <img src="images/logo.png" alt="Band Logo" class="logo" />
       </div>
+      -->
     </div>
   </body>
 </html>
