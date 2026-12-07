@@ -162,4 +162,21 @@ img {
 
 .switches {
   display: flex;
+  align-items: flex-end;
+}
+
+.switch-on {
+  transform: rotate(0deg);
+}
+
+.switch-off {
+  transform: rotate(180deg) translateY(6.5%);
+}
+
+.switch-on-3 {
+  transform: rotate(0deg) translateY(-0.5%);
+}
+
+.switch-off-3 {
+  transform: rotate(180deg) translateY(4.6%);
 }

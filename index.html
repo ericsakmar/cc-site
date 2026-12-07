@@ -172,23 +172,38 @@
             <img src="images/switch_left.png" alt="Switch Left" />
           </div>
 
-          <div>
+          <div
+            @click="switch1 = !switch1"
+            :class="switch1 ? 'switch-on' : 'switch-off'"
+          >
             <img src="images/switch_slot1.png" alt="Switch Slot 1" />
           </div>
 
-          <div>
+          <div
+            @click="switch2 = !switch2"
+            :class="switch2 ? 'switch-on' : 'switch-off'"
+          >
             <img src="images/switch_slot2.png" alt="Switch Slot 2" />
           </div>
 
-          <div>
+          <div
+            @click="switch3 = !switch3"
+            :class="switch3 ? 'switch-on-3' : 'switch-off-3'"
+          >
             <img src="images/switch_slot3.png" alt="Switch Slot 3" />
           </div>
 
-          <div>
+          <div
+            @click="switch4 = !switch4"
+            :class="switch4 ? 'switch-on' : 'switch-off'"
+          >
             <img src="images/switch_slot4.png" alt="Switch Slot 4" />
           </div>
 
-          <div>
+          <div
+            @click="switch5 = !switch5"
+            :class="switch5 ? 'switch-on' : 'switch-off'"
+          >
             <img src="images/switch_slot5.png" alt="Switch Slot 5" />
           </div>
 
