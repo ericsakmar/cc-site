@@ -129,39 +129,42 @@
 
       <div class="control-row-3">
         <!-- knobs -->
-        <div
-          class="knob"
-          :class="{ 'knob-dragging': knobDragging }"
-          role="slider"
-          aria-label="Knob"
-          aria-valuemin="-135"
-          aria-valuemax="135"
-          :aria-valuenow="Math.round(knobAngle)"
-          tabindex="0"
-          @pointerdown="startKnob($event)"
-          @pointermove="moveKnob($event)"
-          @pointerup="endKnob()"
-          @pointercancel="endKnob()"
-          @wheel.prevent="turnKnob($event.deltaY < 0 ? knobStep : -knobStep)"
-          @keydown.arrow-up.prevent="turnKnob(knobStep)"
-          @keydown.arrow-right.prevent="turnKnob(knobStep)"
-          @keydown.arrow-down.prevent="turnKnob(-knobStep)"
-          @keydown.arrow-left.prevent="turnKnob(-knobStep)"
-        >
-          <img
-            class="knob-bg"
-            src="images/dial_base.png"
-            alt=""
-            draggable="false"
-          />
-          <img
-            class="knob-fg"
-            src="images/dial_knob.png"
-            alt="Knob"
-            draggable="false"
-            :style="{ transform: 'rotate(' + knobAngle + 'deg)' }"
-          />
-        </div>
+        <template x-for="label in knobs" :key="label">
+          <div
+            class="knob"
+            x-data="knob(label)"
+            :class="{ 'knob-dragging': dragging }"
+            role="slider"
+            :aria-label="label"
+            aria-valuemin="-135"
+            aria-valuemax="135"
+            :aria-valuenow="Math.round(angle)"
+            tabindex="0"
+            @pointerdown="start($event)"
+            @pointermove="move($event)"
+            @pointerup="end()"
+            @pointercancel="end()"
+            @wheel.prevent="turn($event.deltaY < 0 ? step : -step)"
+            @keydown.arrow-up.prevent="turn(step)"
+            @keydown.arrow-right.prevent="turn(step)"
+            @keydown.arrow-down.prevent="turn(-step)"
+            @keydown.arrow-left.prevent="turn(-step)"
+          >
+            <img
+              class="knob-bg"
+              src="images/dial_base.png"
+              alt=""
+              draggable="false"
+            />
+            <img
+              class="knob-fg"
+              src="images/dial_knob.png"
+              alt=""
+              draggable="false"
+              :style="{ transform: 'rotate(' + angle + 'deg)' }"
+            />
+          </div>
+        </template>
       </div>
     </div>
   </body>

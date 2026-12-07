@@ -1,52 +1,57 @@
 document.addEventListener("alpine:init", () => {
+  Alpine.data("knob", (label = "Knob") => ({
+    label,
+    angle: 0,
+    step: 5,
+    dragging: false,
+    pointerAngle: 0,
+
+    center(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    },
+
+    start(e) {
+      const c = this.center(e);
+      this.dragging = true;
+      this.pointerAngle = Math.atan2(e.clientY - c.y, e.clientX - c.x);
+      e.currentTarget.setPointerCapture(e.pointerId);
+    },
+
+    move(e) {
+      if (!this.dragging) return;
+      const c = this.center(e);
+      const a = Math.atan2(e.clientY - c.y, e.clientX - c.x);
+      let delta = a - this.pointerAngle;
+      if (delta > Math.PI) delta -= 2 * Math.PI;
+      if (delta < -Math.PI) delta += 2 * Math.PI;
+      const raw = this.angle + (delta * 180) / Math.PI;
+      this.angle = Math.max(
+        -135,
+        Math.min(135, Math.round(raw / this.step) * this.step),
+      );
+      this.pointerAngle = a;
+    },
+
+    end() {
+      this.dragging = false;
+    },
+
+    turn(delta) {
+      const raw = this.angle + delta;
+      this.angle = Math.max(
+        -135,
+        Math.min(135, Math.round(raw / this.step) * this.step),
+      );
+    },
+  }));
+
   Alpine.data("controlGrid", () => ({
     rocket: false,
     sensors: false,
     surface: false,
     display: true,
     page: location.hash.slice(1) === "" ? "home" : location.hash.slice(1),
-    knobAngle: 0,
-    knobStep: 5,
-    knobDragging: false,
-    knobPointerAngle: 0,
-
-    knobCenter(e) {
-      const rect = e.currentTarget.getBoundingClientRect();
-      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-    },
-
-    startKnob(e) {
-      const c = this.knobCenter(e);
-      this.knobDragging = true;
-      this.knobPointerAngle = Math.atan2(e.clientY - c.y, e.clientX - c.x);
-      e.currentTarget.setPointerCapture(e.pointerId);
-    },
-
-    moveKnob(e) {
-      if (!this.knobDragging) return;
-      const c = this.knobCenter(e);
-      const a = Math.atan2(e.clientY - c.y, e.clientX - c.x);
-      let delta = a - this.knobPointerAngle;
-      if (delta > Math.PI) delta -= 2 * Math.PI;
-      if (delta < -Math.PI) delta += 2 * Math.PI;
-      const raw = this.knobAngle + (delta * 180) / Math.PI;
-      this.knobAngle = Math.max(
-        -135,
-        Math.min(135, Math.round(raw / this.knobStep) * this.knobStep),
-      );
-      this.knobPointerAngle = a;
-    },
-
-    endKnob() {
-      this.knobDragging = false;
-    },
-
-    turnKnob(delta) {
-      const raw = this.knobAngle + delta;
-      this.knobAngle = Math.max(
-        -135,
-        Math.min(135, Math.round(raw / this.knobStep) * this.knobStep),
-      );
-    },
+    knobs: ["Volume", "Gain", "Filter"],
   }));
 });
