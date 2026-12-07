@@ -1,8 +1,11 @@
-body {
-  background-image: url("images/bg_tile.png");
+html {
   cursor:
     url(images/hand_cursor_128.png) 96 0,
     pointer;
+}
+
+body {
+  background-image: url("images/bg_tile.png");
 }
 
 a {
@@ -36,41 +39,6 @@ a {
 img {
   max-width: 100%;
   max-height: 100%;
-}
-
-.toggles {
-  display: flex;
-  align-items: center;
-}
-
-.toggle {
-  cursor: pointer;
-}
-
-.toggle input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-
-.toggle-on {
-  /* no change */
-}
-
-.toggle-off {
-  transform: rotate(180deg) translateY(-30px);
-}
-
-.toggle-label {
-  margin-top: 24px;
-  color: white;
-  text-transform: uppercase;
-  text-align: center;
-  font-size: 0.8rem;
-  background-color: black;
-  font-family: "Special Elite", cursive;
-  padding: 4px 4px 2px 4px;
 }
 
 .component {
@@ -173,6 +141,7 @@ img {
 }
 
 .knob-fg {
+  transition: transform 0.15s ease-out;
   position: absolute;
   left: 16.3%;
   top: 15.5%;
@@ -184,4 +153,8 @@ img {
 .knob img {
   -webkit-user-drag: none;
   pointer-events: none;
+}
+
+.knob-dragging .knob-fg {
+  transition: none;
 }
