@@ -165,18 +165,26 @@ img {
   align-items: flex-end;
 }
 
-.switch-on {
-  transform: rotate(0deg);
+.switches img {
+  display: block;
 }
 
-.switch-off {
-  transform: rotate(180deg) translateY(6.5%);
+.switch {
+  --pivot: 49.148%;
 }
 
-.switch-on-3 {
-  transform: rotate(0deg) translateY(-0.5%);
+.switch img {
+  transform-origin: 50% var(--pivot);
 }
 
-.switch-off-3 {
-  transform: rotate(180deg) translateY(4.6%);
+.switch-off img {
+  transform: rotate(180deg);
+}
+
+.switch-3 {
+  --pivot: 50.852%;
+}
+
+.switch-3 img {
+  translate: 0 -1.705%;
 }
