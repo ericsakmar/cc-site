@@ -1,7 +1,20 @@
+function getInitialKnobAngle(label) {
+  switch (label) {
+    case "Volume":
+      return 60;
+    case "Gain":
+      return 0;
+    case "Filter":
+      return -30;
+    default:
+      return 0;
+  }
+}
+
 document.addEventListener("alpine:init", () => {
   Alpine.data("knob", (label = "Knob") => ({
     label,
-    angle: 0,
+    angle: getInitialKnobAngle(label),
     step: 5,
     dragging: false,
     pointerAngle: 0,
