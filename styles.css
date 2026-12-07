@@ -34,6 +34,7 @@ a {
   display: flex;
   gap: 40px;
   margin-top: 20px;
+  align-items: center;
 }
 
 img {
@@ -157,4 +158,8 @@ img {
 
 .knob-dragging .knob-fg {
   transition: none;
+}
+
+.switches {
+  display: flex;
 }
