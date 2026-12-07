@@ -33,26 +33,56 @@
 
     <link rel="stylesheet" href="./styles.css" />
 
-    <!-- Hides Alpine-controlled elements until Alpine has loaded -->
     <style>
       [x-cloak] {
         display: none !important;
       }
     </style>
 
-    <!-- Plugins must load before Alpine core -->
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/@alpinejs/persist@3.14.9/dist/cdn.min.js"
-    ></script>
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"
     ></script>
   </head>
+
   <body>
     <div
-      x-data="{ rocket: false, sensors: false, surface: false, display: true, page: location.hash.slice(1) === '' ? 'home' : location.hash.slice(1) }"
+      x-data="{
+              rocket: false,
+              sensors: false,
+              surface: false,
+              display: true,
+              page: location.hash.slice(1) === '' ? 'home' : location.hash.slice(1),
+              knobAngle: 0,
+              knobDragging: false,
+              knobPointerAngle: 0,
+              knobCenter(e) {
+                const rect = e.currentTarget.getBoundingClientRect();
+                return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+              },
+              startKnob(e) {
+                const c = this.knobCenter(e);
+                this.knobDragging = true;
+                this.knobPointerAngle = Math.atan2(e.clientY - c.y, e.clientX - c.x);
+                e.currentTarget.setPointerCapture(e.pointerId);
+              },
+              moveKnob(e) {
+                if (!this.knobDragging) return;
+                const c = this.knobCenter(e);
+                const a = Math.atan2(e.clientY - c.y, e.clientX - c.x);
+                let delta = a - this.knobPointerAngle;
+                if (delta > Math.PI) delta -= 2 * Math.PI;
+                if (delta < -Math.PI) delta += 2 * Math.PI;
+                this.knobAngle = Math.max(-135, Math.min(135, this.knobAngle + delta * 180 / Math.PI));
+                this.knobPointerAngle = a;
+              },
+              endKnob() {
+                this.knobDragging = false;
+              },
+              turnKnob(delta) {
+                this.knobAngle = Math.max(-135, Math.min(135, this.knobAngle + delta));
+              }
+      }"
       class="control-grid"
       x-cloak
       @hashchange.window="page = location.hash.slice(1) || 'main'"
@@ -76,8 +106,6 @@
 
       <div class="control-row-2">
         <div class="wires component">
-          <!-- <img src="images/wire_panel.webp" alt="Wires" /> -->
-          <!-- <img src="images/wire_panel_static.png" alt="Wires" /> -->
           <img src="images/wire_grid_panel.png" alt="Wires" />
         </div>
 
@@ -133,53 +161,36 @@
         </div>
       </div>
 
-      <!--
       <div class="control-row-3">
-        <div class="toggles">
-          <label class="toggle">
-            <input type="checkbox" x-model="rocket" />
-            <img
-              src="images/toggle.png"
-              alt="Rocket Toggle"
-              :class="{ 'toggle-on': rocket, 'toggle-off': !rocket }"
-            />
-            <div class="toggle-label">Rockets</div>
-          </label>
-
-          <label class="toggle">
-            <input type="checkbox" x-model="sensors" />
-            <img
-              src="images/toggle.png"
-              alt="Rocket Toggle"
-              :class="{ 'toggle-on': sensors, 'toggle-off': !sensors }"
-            />
-            <div class="toggle-label">Sensors</div>
-          </label>
-
-          <label class="toggle">
-            <input type="checkbox" x-model="surface" />
-            <img
-              src="images/toggle.png"
-              alt="Rocket Toggle"
-              :class="{ 'toggle-on': surface, 'toggle-off': !surface }"
-            />
-            <div class="toggle-label">surface</div>
-          </label>
-
-          <label class="toggle">
-            <input type="checkbox" x-model="display" />
-            <img
-              src="images/toggle.png"
-              alt="Rocket Toggle"
-              :class="{ 'toggle-on': display, 'toggle-off': !display }"
-            />
-            <div class="toggle-label">Display</div>
-          </label>
+        <!-- knobs -->
+        <div
+          class="knob"
+          role="slider"
+          aria-label="Knob"
+          aria-valuemin="-135"
+          aria-valuemax="135"
+          :aria-valuenow="Math.round(knobAngle)"
+          tabindex="0"
+          @pointerdown="startKnob($event)"
+          @pointermove="moveKnob($event)"
+          @pointerup="endKnob()"
+          @pointercancel="endKnob()"
+          @wheel.prevent="turnKnob($event.deltaY < 0 ? 5 : -5)"
+          @keydown.arrow-up.prevent="turnKnob(5)"
+          @keydown.arrow-right.prevent="turnKnob(5)"
+          @keydown.arrow-down.prevent="turnKnob(-5)"
+          @keydown.arrow-left.prevent="turnKnob(-5)"
+        >
+          <img class="knob-bg" src="images/dial_base.png" alt="" draggable="false" />
+          <img
+            class="knob-fg"
+            src="images/dial_knob.png"
+            alt="Knob"
+            draggable="false"
+            :style="{ transform: 'rotate(' + knobAngle + 'deg)' }"
+          />
         </div>
-
-        <img src="images/logo.png" alt="Band Logo" class="logo" />
       </div>
-      -->
     </div>
   </body>
 </html>

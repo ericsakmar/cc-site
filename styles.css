@@ -11,11 +11,11 @@ a {
 
 .control-grid {
   max-width: 1200px;
-  max-height: 100vh;
   margin: 60px auto;
   padding: 1rem;
 }
 
+/* TODO control rows are all pretty much the same now  */
 .control-row-1 {
   display: flex;
   gap: 20px;
@@ -31,8 +31,6 @@ a {
   display: flex;
   gap: 40px;
   margin-top: 20px;
-  justify-content: flex-end;
-  align-items: center;
 }
 
 img {
@@ -151,6 +149,7 @@ img {
   transform: rotate(180deg);
 }
 
+/* TODO share a style for labels? */
 .nav-label {
   color: white;
   text-transform: uppercase;
@@ -161,7 +160,28 @@ img {
   padding: 4px 4px 2px 4px;
 }
 
-.logo {
-  width: 300px;
-  height: 140px;
+.knob {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.knob:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+.knob-fg {
+  position: absolute;
+  left: 16.3%;
+  top: 15.5%;
+  width: 67.37% !important; /* 31, 30, 128 of 190 */
+  transform-origin: 50% 50%;
+  touch-action: none;
+}
+
+.knob img {
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
