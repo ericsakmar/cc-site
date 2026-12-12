@@ -74,7 +74,8 @@ img {
 }
 
 .nav-button-active {
-  transform: rotate(180deg);
+  /* brighten the button when active */
+  /* filter: brightness(1.5); */
 }
 
 /* TODO share a style for labels? */
