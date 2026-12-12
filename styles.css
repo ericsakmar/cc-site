@@ -13,7 +13,7 @@ a {
 }
 
 .control-grid {
-  max-width: 1200px;
+  width: 1200px;
   margin: 60px auto;
   padding: 1rem;
 }
@@ -42,11 +42,8 @@ img {
   max-height: 100%;
 }
 
-.component {
-  position: relative;
-}
-
 .display {
+  position: relative;
 }
 
 .display-content {
@@ -60,44 +57,6 @@ img {
 
   font-size: 3rem;
   text-transform: uppercase;
-}
-
-.rocket-overlay {
-  /* position: absolute; */
-  /* top: 14%; */
-  /* left: 5%; */
-  /* bottom: 20%; */
-  /* right: 5%; */
-  /* background-color: rgba(0, 0, 0, 0.8); */
-}
-
-.sensors-overlay {
-  /* position: absolute; */
-  /* top: 10%; */
-  /* left: 25%; */
-  /* bottom: 18%; */
-  /* right: 30%; */
-  /* border-radius: 20px; */
-  /* background-color: rgba(0, 0, 0, 0.8); */
-}
-
-.surface-overlay {
-  /* position: absolute; */
-  /* top: 20%; */
-  /* left: 20%; */
-  /* bottom: 20%; */
-  /* right: 18%; */
-  /* border-radius: 50%; */
-  /* background-color: rgba(0, 0, 0, 0.8); */
-}
-
-.display-overlay {
-  position: absolute;
-  top: 8%;
-  left: 8%;
-  bottom: 8%;
-  right: 8%;
-  background-color: rgba(0, 0, 0, 0.8);
 }
 
 .nav {

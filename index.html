@@ -54,31 +54,26 @@
       @hashchange.window="page = location.hash.slice(1) || 'main'"
     >
       <div class="control-row-1">
-        <div class="rocket component">
+        <div class="rocket">
           <img src="images/top_left_panel_full.gif" alt="Rocket" />
-          <div class="rocket-overlay" x-show="!rocket"></div>
         </div>
 
-        <div class="gauge component">
+        <div class="gauge">
           <img src="images/gauge_full.gif" alt="Gauge" />
-          <div class="sensors-overlay" x-show="!sensors"></div>
         </div>
 
-        <div class="surface component">
+        <div class="surface">
           <img src="images/dial.png" alt="Surface" />
-          <div class="surface-overlay" x-show="!surface"></div>
         </div>
       </div>
 
       <div class="control-row-2">
-        <div class="wires component">
+        <div class="wires">
           <img src="images/wire_grid_panel.png" alt="Wires" />
         </div>
 
-        <div class="display component">
+        <div class="display">
           <img src="images/main_panel.png" alt="Display" />
-
-          <div class="display-overlay" x-show="!display"></div>
 
           <div class="display-content" x-show="display">
             <div x-show="page === 'home'">Main</div>
