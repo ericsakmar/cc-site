@@ -42,6 +42,18 @@ img {
   max-height: 100%;
 }
 
+.wires {
+  flex-grow: 0;
+  flex-shrink: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.color-grid {
+  margin-top: -38px;
+  width: 95%;
+}
+
 .display {
   position: relative;
 }
