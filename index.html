@@ -73,10 +73,19 @@
         </div>
 
         <div class="display">
-          <img src="images/main_panel.png" alt="Display" />
+          <img
+            src="images/main-panel-loop.webp"
+            alt="Display"
+            x-show="page === 'home'"
+          />
+
+          <img
+            src="images/main_panel.png"
+            alt="Display"
+            x-show="page !== 'home'"
+          />
 
           <div class="display-content" x-show="display">
-            <div x-show="page === 'home'">Main</div>
             <div x-show="page === 'music'">Music</div>
             <div x-show="page === 'shows'">Shows</div>
             <div x-show="page === 'social'">Social</div>
