@@ -94,39 +94,47 @@
         </div>
 
         <div class="nav">
-          <a href="#home" class="nav-button">
-            <img
-              src="images/button_green.png"
-              alt="Home Button"
+          <a href="#home" class="nav-item">
+            <div
+              class="nav-button"
               :class="{ 'nav-button-active': page === 'home' }"
-            />
+            >
+              <img src="images/button_green.png" alt="Home Button" />
+            </div>
+
             <div class="nav-label">Main</div>
           </a>
 
-          <a href="#music" class="nav-button">
-            <img
-              src="images/button_cream.png"
-              alt="About Button"
-              :class="{ 'nav-button-active': page === 'music' }"
-            />
+          <a href="#music" class="nav-item">
+            <div
+              class="nav-button"
+              :class="{ 'nav-button-active': page === 'about' }"
+            >
+              <img src="images/button_cream.png" alt="About Button" />
+            </div>
+
             <div class="nav-label">Music</div>
           </a>
 
-          <a href="#shows" class="nav-button">
-            <img
-              src="images/button_orange.png"
-              alt="Contact Button"
+          <a href="#shows" class="nav-item">
+            <div
+              class="nav-button"
               :class="{ 'nav-button-active': page === 'shows' }"
-            />
+            >
+              <img src="images/button_orange.png" alt="Contact Button" />
+            </div>
+
             <div class="nav-label">Shows</div>
           </a>
 
-          <a href="#social" class="nav-button">
-            <img
-              src="images/button_yellow.png"
-              alt="Contact Button"
+          <a href="#social" class="nav-item">
+            <div
+              class="nav-button"
               :class="{ 'nav-button-active': page === 'social' }"
-            />
+            >
+              <img src="images/button_yellow.png" alt="Contact Button" />
+            </div>
+
             <div class="nav-label">Social</div>
           </a>
         </div>

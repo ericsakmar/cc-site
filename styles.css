@@ -66,16 +66,31 @@ img {
   gap: 20px;
 }
 
-.nav-button {
+.nav-item {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
 }
 
-.nav-button-active {
-  /* brighten the button when active */
-  /* filter: brightness(1.5); */
+.nav-button {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.nav-button-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 30%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.5;
+  filter: blur(8px);
 }
 
 /* TODO share a style for labels? */
