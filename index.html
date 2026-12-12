@@ -168,40 +168,35 @@
           </div>
 
           <div
-            class="switch"
-            :class="{ 'switch-off': !switch1 }"
+            :class="switch1 ? 'switch-on' : 'switch-off'"
             @click="switch1 = !switch1"
           >
             <img src="images/switch_slot1.png" alt="Switch Slot 1" />
           </div>
 
           <div
-            class="switch"
-            :class="{ 'switch-off': !switch2 }"
+            :class="switch2 ? 'switch-on' : 'switch-off'"
             @click="switch2 = !switch2"
           >
             <img src="images/switch_slot2.png" alt="Switch Slot 2" />
           </div>
 
           <div
-            class="switch switch-3"
-            :class="{ 'switch-off': !switch3 }"
+            :class="switch3 ? 'switch-on-3' : 'switch-off-3'"
             @click="switch3 = !switch3"
           >
             <img src="images/switch_slot3.png" alt="Switch Slot 3" />
           </div>
 
           <div
-            class="switch"
-            :class="{ 'switch-off': !switch4 }"
+            :class="switch4 ? 'switch-on' : 'switch-off'"
             @click="switch4 = !switch4"
           >
             <img src="images/switch_slot4.png" alt="Switch Slot 4" />
           </div>
 
           <div
-            class="switch"
-            :class="{ 'switch-off': !switch5 }"
+            :class="switch5 ? 'switch-on' : 'switch-off'"
             @click="switch5 = !switch5"
           >
             <img src="images/switch_slot5.png" alt="Switch Slot 5" />
