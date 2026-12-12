@@ -39,6 +39,28 @@
       }
     </style>
 
+    <script type="module">
+      import {
+        wireUp,
+        load,
+        press,
+      } from "https://cdn.jsdelivr.net/npm/button-sounds/+esm";
+
+      load("ergo-mx");
+
+      document.addEventListener("alpine:init", () => {
+        Alpine.directive("sound", (el, { expression }) => {
+          wireUp(el, expression);
+        });
+
+        Alpine.directive("knob-sound", (el, { expression }) => {
+          el.addEventListener("knob-change", () => {
+            press("ergo-mx");
+          });
+        });
+      });
+    </script>
+
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"
@@ -99,7 +121,7 @@
         </div>
 
         <div class="nav">
-          <a href="#home" class="nav-item">
+          <a href="#home" class="nav-item" x-sound="hi75-soft">
             <div
               class="nav-button"
               :class="{ 'nav-button-active': page === 'home' }"
@@ -110,7 +132,7 @@
             <div class="nav-label">Main</div>
           </a>
 
-          <a href="#music" class="nav-item">
+          <a href="#music" class="nav-item" x-sound="hi75-soft">
             <div
               class="nav-button"
               :class="{ 'nav-button-active': page === 'about' }"
@@ -121,7 +143,7 @@
             <div class="nav-label">Music</div>
           </a>
 
-          <a href="#shows" class="nav-item">
+          <a href="#shows" class="nav-item" x-sound="hi75-soft">
             <div
               class="nav-button"
               :class="{ 'nav-button-active': page === 'shows' }"
@@ -132,7 +154,7 @@
             <div class="nav-label">Shows</div>
           </a>
 
-          <a href="#social" class="nav-item">
+          <a href="#social" class="nav-item" x-sound="hi75-soft">
             <div
               class="nav-button"
               :class="{ 'nav-button-active': page === 'social' }"
@@ -167,6 +189,7 @@
             @keydown.arrow-right.prevent="turn(step)"
             @keydown.arrow-down.prevent="turn(-step)"
             @keydown.arrow-left.prevent="turn(-step)"
+            x-knob-sound="ergo-mx"
           >
             <img
               class="knob-bg"
@@ -193,6 +216,7 @@
           <div
             :class="switch1 ? 'switch-on' : 'switch-off'"
             @click="switch1 = !switch1"
+            x-sound="camera-latch"
           >
             <img src="images/switch_slot1.png" alt="Switch Slot 1" />
           </div>
@@ -200,6 +224,7 @@
           <div
             :class="switch2 ? 'switch-on' : 'switch-off'"
             @click="switch2 = !switch2"
+            x-sound="camera-latch"
           >
             <img src="images/switch_slot2.png" alt="Switch Slot 2" />
           </div>
@@ -207,6 +232,7 @@
           <div
             :class="switch3 ? 'switch-on-3' : 'switch-off-3'"
             @click="switch3 = !switch3"
+            x-sound="camera-latch"
           >
             <img src="images/switch_slot3.png" alt="Switch Slot 3" />
           </div>
@@ -214,6 +240,7 @@
           <div
             :class="switch4 ? 'switch-on' : 'switch-off'"
             @click="switch4 = !switch4"
+            x-sound="camera-latch"
           >
             <img src="images/switch_slot4.png" alt="Switch Slot 4" />
           </div>
@@ -221,6 +248,7 @@
           <div
             :class="switch5 ? 'switch-on' : 'switch-off'"
             @click="switch5 = !switch5"
+            x-sound="camera-latch"
           >
             <img src="images/switch_slot5.png" alt="Switch Slot 5" />
           </div>

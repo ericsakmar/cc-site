@@ -15,7 +15,7 @@ document.addEventListener("alpine:init", () => {
   Alpine.data("knob", (label = "Knob") => ({
     label,
     angle: getInitialKnobAngle(label),
-    step: 5,
+    step: 10,
     dragging: false,
     pointerAngle: 0,
 
@@ -39,10 +39,19 @@ document.addEventListener("alpine:init", () => {
       if (delta > Math.PI) delta -= 2 * Math.PI;
       if (delta < -Math.PI) delta += 2 * Math.PI;
       const raw = this.angle + (delta * 180) / Math.PI;
-      this.angle = Math.max(
+
+      const newAngle = Math.max(
         -135,
         Math.min(135, Math.round(raw / this.step) * this.step),
       );
+
+      if (newAngle !== this.angle) {
+        e.target.dispatchEvent(
+          new CustomEvent("knob-change", { detail: this.angle }),
+        );
+      }
+
+      this.angle = newAngle;
       this.pointerAngle = a;
     },
 
