@@ -96,14 +96,21 @@
       x-cloak
       @hashchange.window="page = location.hash.slice(1) || 'main'"
     >
-      <!-- TODO start with stills, switch to animated once loaded -->
       <div class="control-row-1">
         <div class="rocket">
-          <img src="images/top-left-panel-loop.webp" alt="Rocket" />
+          <img
+            src="images/top-left-panel-still.webp"
+            x-animated="'images/top-left-panel-loop.webp'"
+            alt="Rocket"
+          />
         </div>
 
         <div class="gauge">
-          <img src="images/gauge-loop.webp" alt="Gauge" />
+          <img
+            src="images/gauge-still.webp"
+            x-animated="'images/gauge-loop.webp'"
+            alt="Gauge"
+          />
         </div>
 
         <div class="surface">
@@ -113,6 +120,7 @@
 
       <div class="control-row-2">
         <div class="wires">
+          <!-- TODO we need a non-moving version of this!!! -->
           <img src="images/wire_panel.webp" alt="Wires" />
           <img
             src="images/color-grid-panel-still.png"
@@ -123,9 +131,10 @@
 
         <div class="display">
           <img
-            src="images/main-panel-loop.webp"
-            alt="Display"
+            src="images/main-panel-still.webp"
+            x-animated="'images/main-panel-loop.webp'"
             x-show="page === 'home'"
+            alt="Display"
           />
 
           <img

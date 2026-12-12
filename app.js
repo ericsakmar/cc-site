@@ -1,3 +1,5 @@
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
 function getInitialKnobAngle(label) {
   switch (label) {
     case "Volume":
@@ -82,4 +84,26 @@ document.addEventListener("alpine:init", () => {
     page: location.hash.slice(1) === "" ? "home" : location.hash.slice(1),
     knobs: ["Volume", "Gain", "Filter"],
   }));
+
+  // start with stills, then switch to animated once loaded
+  Alpine.directive("animated", (el, { expression }, { evaluate, cleanup }) => {
+    const staticSrc = el.src;
+    const animatedSrc = evaluate(expression);
+
+    const update = () => {
+      if (reduceMotion.matches) {
+        el.src = staticSrc;
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        if (!reduceMotion.matches) el.src = animatedSrc;
+      };
+      img.src = animatedSrc;
+    };
+
+    update();
+    reduceMotion.addEventListener("change", update);
+    cleanup(() => reduceMotion.removeEventListener("change", update));
+  });
 });
