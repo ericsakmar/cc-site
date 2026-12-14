@@ -105,7 +105,14 @@ document.addEventListener("alpine:init", () => {
   });
 
   Alpine.data("audio", () => {
-    let audioContext, audio, gainNode;
+    const files = [
+      "sounds/soos-drums.mp3",
+      "sounds/soos-synth-1.mp3",
+      "sounds/soos-synth-2.mp3",
+      "sounds/soos-bass.mp3",
+    ];
+
+    let audioContext, buffers, gains, sources;
 
     return {
       switch1: false,
@@ -119,33 +126,63 @@ document.addEventListener("alpine:init", () => {
           const { volume } = Alpine.store("audio-controls");
           if (!audioContext) return;
 
-          gainNode.gain.setTargetAtTime(volume, audioContext.currentTime, 0.02);
+          // not sure yet
+          // gainNode.gain.setTargetAtTime(volume, audioContext.currentTime, 0.02);
         });
       },
 
-      toggleAudio() {
+      async initAudio() {
         if (!audioContext) {
           audioContext = new AudioContext();
-          audio = new Audio("sounds/cc-soos-nes-full.mp3");
-          audio.loop = true;
-          gainNode = audioContext.createGain();
 
-          const source = audioContext
-            .createMediaElementSource(audio)
-            .connect(gainNode);
+          // TODO - this can be slow, flip the switch here?
+          buffers = await Promise.all(
+            files.map(async (f) =>
+              audioContext.decodeAudioData(
+                await (await fetch(f)).arrayBuffer(),
+              ),
+            ),
+          );
 
-          source.connect(audioContext.destination);
+          gains = buffers.map(() => {
+            const g = audioContext.createGain();
+            g.connect(audioContext.destination);
+            return g;
+          });
 
-          const s = Alpine.store("audio-controls");
-          gainNode.gain.value = s.volume;
+          sources = buffers.map((buf, i) => {
+            const src = audioContext.createBufferSource();
+            src.buffer = buf;
+            src.loop = true;
+            src.connect(gains[i]);
+            return src;
+          });
+
+          // TODO bring back
+          // const s = Alpine.store("audio-controls");
+          // gainNode.gain.value = s.volume;
         }
+      },
 
-        if (audio.paused) {
+      async toggleAudio() {
+        await this.initAudio();
+
+        if (this.switch1 === false) {
+          // play
           this.switch1 = true;
-          audio.play();
+
+          if (audioContext.state === "suspended") {
+            await audioContext.resume();
+          } else {
+            const t = audioContext.currentTime + 0.1;
+            sources.forEach((src) => {
+              src.start(t);
+            });
+          }
         } else {
+          // pause
           this.switch1 = false;
-          audio.pause();
+          audioContext.suspend();
         }
       },
     };
