@@ -7,9 +7,9 @@ function getInitialKnobAngle(label) {
   switch (label) {
     case "Volume":
       return KNOB_MAX;
-    case "Gain":
+    case "ctrl2":
       return 0;
-    case "Filter":
+    case "ctrl3":
       return -30;
     default:
       return 0;
@@ -20,10 +20,10 @@ function getKnobStoreKey(label) {
   switch (label) {
     case "Volume":
       return "volume";
-    case "Gain":
-      return "gain";
-    case "Filter":
-      return "filter";
+    case "ctrl2":
+      return "ctrl2";
+    case "ctrl3":
+      return "ctrl3";
     default:
       return label.toLowerCase();
   }
@@ -100,7 +100,7 @@ document.addEventListener("alpine:init", () => {
   Alpine.data("controlGrid", () => {
     return {
       page: location.hash.slice(1) === "" ? "home" : location.hash.slice(1),
-      knobs: ["Volume", "Gain", "Filter"],
+      knobs: ["Volume", "ctrl2", "ctrl3"],
     };
   });
 

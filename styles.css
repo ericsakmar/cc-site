@@ -83,6 +83,7 @@ img {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 4px;
 }
 
 .nav-button {
@@ -105,8 +106,7 @@ img {
   filter: blur(8px);
 }
 
-/* TODO share a style for labels? */
-.nav-label {
+.label {
   color: white;
   text-transform: uppercase;
   text-align: center;
@@ -114,6 +114,13 @@ img {
   background-color: black;
   font-family: "Special Elite", cursive;
   padding: 4px 4px 2px 4px;
+  transform: rotate(random(-5deg, 5deg));
+}
+
+.knob-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .knob {
