@@ -112,7 +112,7 @@ document.addEventListener("alpine:init", () => {
       "sounds/soos-bass.mp3",
     ];
 
-    let audioContext, buffers, gains, sources;
+    let audioContext, buffers, masterGain, gains, sources;
 
     return {
       switches: [false, true, true, true, true],
@@ -122,8 +122,11 @@ document.addEventListener("alpine:init", () => {
           const { volume } = Alpine.store("audio-controls");
           if (!audioContext) return;
 
-          // not sure yet
-          // gainNode.gain.setTargetAtTime(volume, audioContext.currentTime, 0.02);
+          masterGain.gain.setTargetAtTime(
+            volume,
+            audioContext.currentTime,
+            0.02,
+          );
         });
       },
 
@@ -131,7 +134,6 @@ document.addEventListener("alpine:init", () => {
         if (!audioContext) {
           audioContext = new AudioContext();
 
-          // TODO - this can be slow, flip the switch here?
           buffers = await Promise.all(
             files.map(async (f) =>
               audioContext.decodeAudioData(
@@ -140,9 +142,12 @@ document.addEventListener("alpine:init", () => {
             ),
           );
 
+          masterGain = audioContext.createGain();
+          masterGain.connect(audioContext.destination);
+
           gains = buffers.map(() => {
             const g = audioContext.createGain();
-            g.connect(audioContext.destination);
+            g.connect(masterGain);
             return g;
           });
 
@@ -154,18 +159,17 @@ document.addEventListener("alpine:init", () => {
             return src;
           });
 
-          // TODO bring back
-          // const s = Alpine.store("audio-controls");
-          // gainNode.gain.value = s.volume;
+          const s = Alpine.store("audio-controls");
+          masterGain.gain.value = s.volume;
         }
       },
 
       async toggleAudio() {
-        await this.initAudio();
-
         if (this.switches[0] === false) {
           // play
           this.switches[0] = true;
+
+          await this.initAudio();
 
           if (audioContext.state === "suspended") {
             await audioContext.resume();
