@@ -115,11 +115,7 @@ document.addEventListener("alpine:init", () => {
     let audioContext, buffers, gains, sources;
 
     return {
-      switch1: false,
-      switch2: false,
-      switch3: false,
-      switch4: false,
-      switch5: false,
+      switches: [false, true, true, true, true],
 
       init() {
         Alpine.effect(() => {
@@ -167,9 +163,9 @@ document.addEventListener("alpine:init", () => {
       async toggleAudio() {
         await this.initAudio();
 
-        if (this.switch1 === false) {
+        if (this.switches[0] === false) {
           // play
-          this.switch1 = true;
+          this.switches[0] = true;
 
           if (audioContext.state === "suspended") {
             await audioContext.resume();
@@ -181,9 +177,21 @@ document.addEventListener("alpine:init", () => {
           }
         } else {
           // pause
-          this.switch1 = false;
+          this.switches[0] = false;
           audioContext.suspend();
         }
+      },
+
+      async toggleTrack(i) {
+        this.switches[i] = !this.switches[i];
+
+        const muted = !this.switches[i];
+
+        gains[i - 1].gain.setTargetAtTime(
+          muted ? 0 : 1,
+          audioContext.currentTime,
+          0.01,
+        );
       },
     };
   });

@@ -178,7 +178,6 @@ img {
 .switch-labels {
   display: flex;
   justify-content: space-between;
-  margin-top: 4px;
   margin-left: 20px;
   margin-right: 20px;
 }
