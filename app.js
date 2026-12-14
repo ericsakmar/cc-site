@@ -1,9 +1,12 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+const KNOB_MIN = -135;
+const KNOB_MAX = 135;
+
 function getInitialKnobAngle(label) {
   switch (label) {
     case "Volume":
-      return 60;
+      return KNOB_MAX;
     case "Gain":
       return 0;
     case "Filter":
@@ -13,7 +16,25 @@ function getInitialKnobAngle(label) {
   }
 }
 
+function getKnobStoreKey(label) {
+  switch (label) {
+    case "Volume":
+      return "volume";
+    case "Gain":
+      return "gain";
+    case "Filter":
+      return "filter";
+    default:
+      return label.toLowerCase();
+  }
+}
+
 document.addEventListener("alpine:init", () => {
+  // shared state
+  Alpine.store("audio-controls", {
+    volume: 1.0,
+  });
+
   Alpine.data("knob", (label = "Knob") => ({
     label,
     angle: getInitialKnobAngle(label),
@@ -40,20 +61,9 @@ document.addEventListener("alpine:init", () => {
       let delta = a - this.pointerAngle;
       if (delta > Math.PI) delta -= 2 * Math.PI;
       if (delta < -Math.PI) delta += 2 * Math.PI;
+
       const raw = this.angle + (delta * 180) / Math.PI;
-
-      const newAngle = Math.max(
-        -135,
-        Math.min(135, Math.round(raw / this.step) * this.step),
-      );
-
-      if (newAngle !== this.angle) {
-        e.target.dispatchEvent(
-          new CustomEvent("knob-change", { detail: this.angle }),
-        );
-      }
-
-      this.angle = newAngle;
+      this.setAngle(raw);
       this.pointerAngle = a;
     },
 
@@ -63,27 +73,83 @@ document.addEventListener("alpine:init", () => {
 
     turn(delta) {
       const raw = this.angle + delta;
-      this.angle = Math.max(
+      this.setAngle(raw);
+    },
+
+    setAngle(raw) {
+      const newAngle = Math.max(
         -135,
         Math.min(135, Math.round(raw / this.step) * this.step),
       );
+
+      if (newAngle !== this.angle) {
+        this.angle = newAngle;
+
+        // plays tick sound
+        this.$dispatch("knob-change", { angle: this.angle });
+
+        // set a 0..1 value in the store
+        const value = (this.angle + 135) / 270;
+        const key = getKnobStoreKey(this.label);
+        Alpine.store("audio-controls")[key] = value;
+      }
     },
   }));
 
-  Alpine.data("controlGrid", () => ({
-    rocket: false,
-    sensors: false,
-    surface: false,
-    display: true,
+  Alpine.data("controlGrid", () => {
+    let audioContext, audio, gainNode;
 
-    switch1: false,
-    switch2: false,
-    switch3: false,
-    switch4: false,
-    switch5: false,
-    page: location.hash.slice(1) === "" ? "home" : location.hash.slice(1),
-    knobs: ["Volume", "Gain", "Filter"],
-  }));
+    return {
+      rocket: false,
+      sensors: false,
+      surface: false,
+      display: true,
+
+      switch1: false,
+      switch2: false,
+      switch3: false,
+      switch4: false,
+      switch5: false,
+
+      page: location.hash.slice(1) === "" ? "home" : location.hash.slice(1),
+      knobs: ["Volume", "Gain", "Filter"],
+
+      init() {
+        Alpine.effect(() => {
+          const { volume } = Alpine.store("audio-controls");
+          if (!audioContext) return;
+
+          gainNode.gain.setTargetAtTime(volume, audioContext.currentTime, 0.02);
+        });
+      },
+
+      toggleAudio() {
+        if (!audioContext) {
+          audioContext = new AudioContext();
+          audio = new Audio("sounds/cc-soos-nes-full.mp3");
+          audio.loop = true;
+          gainNode = audioContext.createGain();
+
+          const source = audioContext
+            .createMediaElementSource(audio)
+            .connect(gainNode);
+
+          source.connect(audioContext.destination);
+
+          const s = Alpine.store("audio-controls");
+          gainNode.gain.value = s.volume;
+        }
+
+        if (audio.paused) {
+          this.switch1 = true;
+          audio.play();
+        } else {
+          this.switch1 = false;
+          audio.pause();
+        }
+      },
+    };
+  });
 
   // start with stills, then switch to animated once loaded
   Alpine.directive("animated", (el, { expression }, { evaluate, cleanup }) => {
