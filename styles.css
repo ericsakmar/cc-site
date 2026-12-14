@@ -84,6 +84,7 @@ img {
   justify-content: center;
   align-items: center;
   gap: 4px;
+  text-decoration: none;
 }
 
 .nav-button {
@@ -108,13 +109,33 @@ img {
 
 .label {
   color: white;
+  background-color: black;
   text-transform: uppercase;
   text-align: center;
   font-size: 0.8rem;
-  background-color: black;
   font-family: "Special Elite", cursive;
   padding: 4px 4px 2px 4px;
   transform: rotate(random(-5deg, 5deg));
+}
+
+.label-blue {
+  color: #e8e8e2;
+  background-color: #2e3f5c;
+}
+
+.label-brown {
+  color: #efe3d2;
+  background-color: #4a3428;
+}
+
+.label-teal {
+  color: #e6eee4;
+  background-color: #2f5b58;
+}
+
+.label-ox {
+  color: #f2e4d8;
+  background-color: #8e3b36;
 }
 
 .knob-wrapper {
