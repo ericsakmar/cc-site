@@ -174,3 +174,11 @@ img {
 .switch-off-3 {
   transform: rotate(180deg) translateY(4.6%);
 }
+
+.switch-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  margin-left: 20px;
+  margin-right: 20px;
+}

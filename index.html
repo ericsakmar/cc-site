@@ -241,53 +241,63 @@
         </template>
 
         <!-- switches -->
-        <div class="switches">
-          <div>
-            <img src="images/switch_left.png" alt="Switch Left" />
+        <div class="switch-wrapper">
+          <div class="switches">
+            <div>
+              <img src="images/switch_left.png" alt="Switch Left" />
+            </div>
+
+            <div
+              :class="switch1 ? 'switch-on' : 'switch-off'"
+              @click="toggleAudio()"
+              x-sound="camera-latch"
+            >
+              <img src="images/switch_slot1.png" alt="Switch Slot 1" />
+            </div>
+
+            <div
+              :class="switch2 ? 'switch-on' : 'switch-off'"
+              @click="switch2 = !switch2"
+              x-sound="camera-latch"
+            >
+              <img src="images/switch_slot2.png" alt="Switch Slot 2" />
+            </div>
+
+            <div
+              :class="switch3 ? 'switch-on-3' : 'switch-off-3'"
+              @click="switch3 = !switch3"
+              x-sound="camera-latch"
+            >
+              <img src="images/switch_slot3.png" alt="Switch Slot 3" />
+            </div>
+
+            <div
+              :class="switch4 ? 'switch-on' : 'switch-off'"
+              @click="switch4 = !switch4"
+              x-sound="camera-latch"
+            >
+              <img src="images/switch_slot4.png" alt="Switch Slot 4" />
+            </div>
+
+            <div
+              :class="switch5 ? 'switch-on' : 'switch-off'"
+              @click="switch5 = !switch5"
+              x-sound="camera-latch"
+            >
+              <img src="images/switch_slot5.png" alt="Switch Slot 5" />
+            </div>
+
+            <div>
+              <img src="images/switch_right.png" alt="Switch Right" />
+            </div>
           </div>
 
-          <div
-            :class="switch1 ? 'switch-on' : 'switch-off'"
-            @click="toggleAudio()"
-            x-sound="camera-latch"
-          >
-            <img src="images/switch_slot1.png" alt="Switch Slot 1" />
-          </div>
-
-          <div
-            :class="switch2 ? 'switch-on' : 'switch-off'"
-            @click="switch2 = !switch2"
-            x-sound="camera-latch"
-          >
-            <img src="images/switch_slot2.png" alt="Switch Slot 2" />
-          </div>
-
-          <div
-            :class="switch3 ? 'switch-on-3' : 'switch-off-3'"
-            @click="switch3 = !switch3"
-            x-sound="camera-latch"
-          >
-            <img src="images/switch_slot3.png" alt="Switch Slot 3" />
-          </div>
-
-          <div
-            :class="switch4 ? 'switch-on' : 'switch-off'"
-            @click="switch4 = !switch4"
-            x-sound="camera-latch"
-          >
-            <img src="images/switch_slot4.png" alt="Switch Slot 4" />
-          </div>
-
-          <div
-            :class="switch5 ? 'switch-on' : 'switch-off'"
-            @click="switch5 = !switch5"
-            x-sound="camera-latch"
-          >
-            <img src="images/switch_slot5.png" alt="Switch Slot 5" />
-          </div>
-
-          <div>
-            <img src="images/switch_right.png" alt="Switch Right" />
+          <div class="switch-labels">
+            <div class="label">Drum</div>
+            <div class="label">Perc</div>
+            <div class="label">sy1</div>
+            <div class="label">sy2</div>
+            <div class="label">Bass iv</div>
           </div>
         </div>
 
