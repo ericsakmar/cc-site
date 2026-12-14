@@ -96,23 +96,23 @@ document.addEventListener("alpine:init", () => {
     },
   }));
 
+  // mostly just handles routing right now
   Alpine.data("controlGrid", () => {
+    return {
+      page: location.hash.slice(1) === "" ? "home" : location.hash.slice(1),
+      knobs: ["Volume", "Gain", "Filter"],
+    };
+  });
+
+  Alpine.data("audio", () => {
     let audioContext, audio, gainNode;
 
     return {
-      rocket: false,
-      sensors: false,
-      surface: false,
-      display: true,
-
       switch1: false,
       switch2: false,
       switch3: false,
       switch4: false,
       switch5: false,
-
-      page: location.hash.slice(1) === "" ? "home" : location.hash.slice(1),
-      knobs: ["Volume", "Gain", "Filter"],
 
       init() {
         Alpine.effect(() => {

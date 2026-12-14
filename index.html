@@ -143,7 +143,7 @@
             x-show="page !== 'home'"
           />
 
-          <div class="display-content" x-show="display">
+          <div class="display-content">
             <div x-show="page === 'music'">Music</div>
             <div x-show="page === 'shows'">Shows</div>
             <div x-show="page === 'social'">Social</div>
@@ -197,7 +197,7 @@
         </div>
       </div>
 
-      <div class="control-row-3">
+      <div class="control-row-3" x-data="audio">
         <!-- knobs -->
         <template x-for="label in knobs" :key="label">
           <div
