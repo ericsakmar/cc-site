@@ -71,6 +71,15 @@ img {
   text-transform: uppercase;
 }
 
+.display-overlay {
+  position: absolute;
+  top: 0px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+
 .nav {
   display: flex;
   flex-direction: column;
