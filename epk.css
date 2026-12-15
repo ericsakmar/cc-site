@@ -5,6 +5,11 @@ body {
   margin: 0;
   min-height: 100vh;
   background: url("images/wires-bg.png") center / cover no-repeat fixed;
+
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
 }
 
 main {
@@ -12,7 +17,15 @@ main {
   margin: 2rem auto;
   /* blurry background */
   backdrop-filter: blur(20px);
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.8);
   padding: 2rem;
-  color: white;
+  color: #f4c0cb;
+}
+
+p {
+  font-weight: 400;
+}
+
+.strong {
+  font-weight: 900;
 }
