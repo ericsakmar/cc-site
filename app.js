@@ -7,10 +7,10 @@ function getInitialKnobAngle(label) {
   switch (label) {
     case "Volume":
       return KNOB_MAX;
-    case "ctrl2":
-      return 0;
-    case "ctrl3":
-      return -30;
+    case "Lo":
+      return KNOB_MAX;
+    case "Wave":
+      return KNOB_MIN;
     default:
       return 0;
   }
@@ -20,10 +20,10 @@ function getKnobStoreKey(label) {
   switch (label) {
     case "Volume":
       return "volume";
-    case "ctrl2":
-      return "ctrl2";
-    case "ctrl3":
-      return "ctrl3";
+    case "Lo":
+      return "lowPass";
+    case "Wave":
+      return "wave";
     default:
       return label.toLowerCase();
   }
@@ -33,6 +33,8 @@ document.addEventListener("alpine:init", () => {
   // shared state
   Alpine.store("audio-controls", {
     volume: 1.0,
+    lowPass: 1.0,
+    wave: 0.0,
   });
 
   Alpine.data("knob", (label = "Knob") => ({
@@ -100,7 +102,7 @@ document.addEventListener("alpine:init", () => {
   Alpine.data("controlGrid", () => {
     return {
       page: location.hash.slice(1) === "" ? "home" : location.hash.slice(1),
-      knobs: ["Volume", "ctrl2", "ctrl3"],
+      knobs: ["Volume", "Lo", "Wave"],
     };
   });
 
@@ -112,14 +114,21 @@ document.addEventListener("alpine:init", () => {
       "sounds/soos-bass.mp3",
     ];
 
-    let audioContext, buffers, masterGain, gains, sources;
+    let audioContext, buffers, masterGain, gains, sources, lowPassFilter;
+    let tapeDry,
+      tapeWet,
+      tapeShaper,
+      wobbleDelay,
+      wowDepth,
+      flutterDepth,
+      tapeTone;
 
     return {
       switches: [false, true, true, true, true],
 
       init() {
         Alpine.effect(() => {
-          const { volume } = Alpine.store("audio-controls");
+          const { volume, lowPass, wave } = Alpine.store("audio-controls");
           if (!audioContext) return;
 
           masterGain.gain.setTargetAtTime(
@@ -127,6 +136,9 @@ document.addEventListener("alpine:init", () => {
             audioContext.currentTime,
             0.02,
           );
+
+          this.setLowPass(lowPass);
+          this.setTape(wave);
         });
       },
 
@@ -143,7 +155,48 @@ document.addEventListener("alpine:init", () => {
           );
 
           masterGain = audioContext.createGain();
-          masterGain.connect(audioContext.destination);
+
+          lowPassFilter = audioContext.createBiquadFilter();
+          lowPassFilter.type = "lowpass";
+          lowPassFilter.Q.value = 0.7; // flat, no resonant peak
+
+          // WAVE effect = tape saturation + wow/flutter + lowpass
+          tapeDry = audioContext.createGain();
+          tapeWet = audioContext.createGain();
+          tapeShaper = audioContext.createWaveShaper();
+          tapeShaper.curve = this.makeTapeCurve(8);
+          tapeShaper.oversample = "none";
+
+          masterGain.connect(tapeDry);
+          masterGain.connect(tapeShaper);
+          tapeShaper.connect(tapeWet);
+
+          wobbleDelay = audioContext.createDelay(0.05);
+          wobbleDelay.delayTime.value = 0.01;
+
+          const wow = audioContext.createOscillator();
+          wow.frequency.value = 0.5;
+          wowDepth = audioContext.createGain();
+          wow.connect(wowDepth).connect(wobbleDelay.delayTime);
+
+          const flutter = audioContext.createOscillator();
+          flutter.frequency.value = 6.5;
+          flutterDepth = audioContext.createGain();
+          flutter.connect(flutterDepth).connect(wobbleDelay.delayTime);
+
+          wow.start();
+          flutter.start();
+
+          tapeDry.connect(wobbleDelay);
+          tapeWet.connect(wobbleDelay);
+
+          tapeTone = audioContext.createBiquadFilter();
+          tapeTone.type = "lowpass";
+          tapeTone.Q.value = 0.5;
+
+          wobbleDelay.connect(tapeTone);
+          tapeTone.connect(lowPassFilter);
+          lowPassFilter.connect(audioContext.destination);
 
           gains = buffers.map(() => {
             const g = audioContext.createGain();
@@ -161,6 +214,8 @@ document.addEventListener("alpine:init", () => {
 
           const s = Alpine.store("audio-controls");
           masterGain.gain.value = s.volume;
+          this.setLowPass(s.lowPass);
+          this.setTape(s.wave);
         }
       },
 
@@ -195,6 +250,41 @@ document.addEventListener("alpine:init", () => {
           muted ? 0 : 1,
           audioContext.currentTime,
           0.01,
+        );
+      },
+
+      makeTapeCurve(k) {
+        const n = 2048;
+        const curve = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          const x = (i / (n - 1)) * 2 - 1;
+          curve[i] = Math.tanh(k * x);
+        }
+        return curve;
+      },
+
+      setTape(t) {
+        if (!audioContext) return;
+        const now = audioContext.currentTime;
+        const smooth = (param, v) => param.setTargetAtTime(v, now, 0.03);
+
+        smooth(tapeDry.gain, (1 - t) * (1 - t));
+        smooth(tapeWet.gain, t * 0.25);
+        smooth(wowDepth.gain, t * 0.007);
+        smooth(flutterDepth.gain, t * 0.0006);
+        smooth(tapeTone.frequency, 20000 * Math.pow(2000 / 20000, t));
+      },
+
+      setLowPass(lowPass) {
+        const min = 40,
+          max = 20000;
+
+        const hz = min * Math.pow(max / min, lowPass);
+
+        lowPassFilter.frequency.setTargetAtTime(
+          hz,
+          audioContext.currentTime,
+          0.02,
         );
       },
     };
