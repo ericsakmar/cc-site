@@ -5,10 +5,10 @@ const KNOB_MAX = 135;
 
 function getInitialKnobAngle(label) {
   switch (label) {
-    case "Volume":
+    case "Vol":
       return KNOB_MAX;
-    case "Lo":
-      return KNOB_MAX;
+    case "Filt":
+      return 0;
     case "Wave":
       return KNOB_MIN;
     default:
@@ -18,10 +18,10 @@ function getInitialKnobAngle(label) {
 
 function getKnobStoreKey(label) {
   switch (label) {
-    case "Volume":
+    case "Vol":
       return "volume";
-    case "Lo":
-      return "lowPass";
+    case "Filt":
+      return "filter";
     case "Wave":
       return "wave";
     default:
@@ -33,7 +33,7 @@ document.addEventListener("alpine:init", () => {
   // shared state
   Alpine.store("audio-controls", {
     volume: 1.0,
-    lowPass: 1.0,
+    filter: 0.5,
     wave: 0.0,
   });
 
@@ -102,7 +102,7 @@ document.addEventListener("alpine:init", () => {
   Alpine.data("controlGrid", () => {
     return {
       page: location.hash.slice(1) === "" ? "home" : location.hash.slice(1),
-      knobs: ["Volume", "Lo", "Wave"],
+      knobs: ["Vol", "Filt", "Wave"],
     };
   });
 
@@ -114,7 +114,15 @@ document.addEventListener("alpine:init", () => {
       "sounds/soos-bass.mp3",
     ];
 
-    let audioContext, buffers, masterGain, gains, sources, lowPassFilter;
+    let audioContext,
+      buffers,
+      masterGain,
+      gains,
+      sources,
+      lowPassFilter,
+      djHighPass;
+
+    // for the WAVE
     let tapeDry,
       tapeWet,
       tapeShaper,
@@ -128,7 +136,7 @@ document.addEventListener("alpine:init", () => {
 
       init() {
         Alpine.effect(() => {
-          const { volume, lowPass, wave } = Alpine.store("audio-controls");
+          const { volume, filter, wave } = Alpine.store("audio-controls");
           if (!audioContext) return;
 
           masterGain.gain.setTargetAtTime(
@@ -137,7 +145,7 @@ document.addEventListener("alpine:init", () => {
             0.02,
           );
 
-          this.setLowPass(lowPass);
+          this.setFilter(filter);
           this.setTape(wave);
         });
       },
@@ -159,6 +167,10 @@ document.addEventListener("alpine:init", () => {
           lowPassFilter = audioContext.createBiquadFilter();
           lowPassFilter.type = "lowpass";
           lowPassFilter.Q.value = 0.7; // flat, no resonant peak
+
+          djHighPass = audioContext.createBiquadFilter();
+          djHighPass.type = "highpass";
+          djHighPass.Q.value = 0.7;
 
           // WAVE effect = tape saturation + wow/flutter + lowpass
           tapeDry = audioContext.createGain();
@@ -196,7 +208,8 @@ document.addEventListener("alpine:init", () => {
 
           wobbleDelay.connect(tapeTone);
           tapeTone.connect(lowPassFilter);
-          lowPassFilter.connect(audioContext.destination);
+          lowPassFilter.connect(djHighPass);
+          djHighPass.connect(audioContext.destination);
 
           gains = buffers.map(() => {
             const g = audioContext.createGain();
@@ -214,7 +227,7 @@ document.addEventListener("alpine:init", () => {
 
           const s = Alpine.store("audio-controls");
           masterGain.gain.value = s.volume;
-          this.setLowPass(s.lowPass);
+          this.setFilter(s.filter);
           this.setTape(s.wave);
         }
       },
@@ -275,17 +288,16 @@ document.addEventListener("alpine:init", () => {
         smooth(tapeTone.frequency, 20000 * Math.pow(2000 / 20000, t));
       },
 
-      setLowPass(lowPass) {
-        const min = 40,
-          max = 20000;
+      setFilter(pos) {
+        // pos from 0 to 1; 0.5 = both filters wide open
+        if (!audioContext) return;
+        const now = audioContext.currentTime;
 
-        const hz = min * Math.pow(max / min, lowPass);
+        const lp = pos < 0.5 ? 60 * Math.pow(20000 / 60, pos * 2) : 20000;
+        const hp = pos > 0.5 ? 20 * Math.pow(8000 / 20, (pos - 0.5) * 2) : 20;
 
-        lowPassFilter.frequency.setTargetAtTime(
-          hz,
-          audioContext.currentTime,
-          0.02,
-        );
+        lowPassFilter.frequency.setTargetAtTime(lp, now, 0.02);
+        djHighPass.frequency.setTargetAtTime(hp, now, 0.02);
       },
     };
   });
