@@ -1,0 +1,18 @@
+html {
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: url("images/wires-bg.png") center / cover no-repeat fixed;
+}
+
+main {
+  max-width: 40rem;
+  margin: 2rem auto;
+  /* blurry background */
+  backdrop-filter: blur(20px);
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 2rem;
+  color: white;
+}
