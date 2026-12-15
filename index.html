@@ -94,7 +94,7 @@
       x-data="controlGrid"
       class="control-grid"
       x-cloak
-      @hashchange.window="page = location.hash.slice(1) || 'main'"
+      @hashchange.window="page = location.hash.slice(1) || 'home'"
     >
       <div class="control-row-1">
         <div class="rocket">
@@ -146,6 +146,11 @@
             <div x-show="page === 'shows'">Shows</div>
             <div x-show="page === 'social'">Social</div>
           </div>
+
+          <!-- re-keyed on page change so the static animation replays -->
+          <template x-for="p in [page]" :key="p">
+            <div class="static"></div>
+          </template>
 
           <img src="images/wave_frame_overlay.png" class="display-overlay" />
         </div>
