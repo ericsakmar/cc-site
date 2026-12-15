@@ -60,10 +60,11 @@ img {
 
 .display-content {
   position: absolute;
-  bottom: 0px;
-  top: 10%;
-  left: 0;
-  width: 100%;
+  top: 14%;
+  right: 10%;
+  bottom: 14%;
+  left: 10%;
+  overflow-y: auto;
   color: white;
   text-align: center;
 

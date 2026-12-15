@@ -142,8 +142,33 @@
           />
 
           <div class="display-content">
-            <div x-show="page === 'music'">Music</div>
-            <div x-show="page === 'shows'">Shows</div>
+            <div x-show="page === 'music'">
+              <iframe
+                style="border: 0; width: 350px; height: 621px"
+                src="https://bandcamp.com/EmbeddedPlayer/album=399747668/size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/"
+                seamless
+                ><a href="https://crushcurl.bandcamp.com/album/physical-medium"
+                  >Physical Medium by Crush Curl</a
+                ></iframe
+              >
+            </div>
+
+            <div x-show="page === 'shows'">
+              <script
+                charset="utf-8"
+                src="https://widgetv3.bandsintown.com/main.min.js"
+              ></script>
+              <a
+                class="bit-widget-initializer"
+                data-artist-name="id_15675534"
+                data-app-id="9976320e2ed6e304edd45bf5a81b773a"
+                data-display-past-dates="true"
+                data-background-color="rgba(255,255,255,0)"
+                data-text-color="rgba(255,255,255,1)"
+                data-bit-logo-color="rgba(255,255,255,1)"
+              ></a>
+            </div>
+
             <div x-show="page === 'social'">Social</div>
           </div>
 
