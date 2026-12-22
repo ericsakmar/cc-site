@@ -89,3 +89,14 @@ nav ul {
   aspect-ratio: 16 / 9;
   border: 0;
 }
+
+.media {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 1rem;
+}
+
+.media figure {
+  flex: 1 1 200px;
+  margin: 0;
+}
