@@ -100,3 +100,12 @@ nav ul {
   flex: 1 1 200px;
   margin: 0;
 }
+
+.contact {
+  columns: 2 15rem;
+  column-gap: 2rem;
+}
+
+.ffo {
+  font-style: italic;
+}
