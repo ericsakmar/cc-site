@@ -148,11 +148,11 @@
               <h2>Music</h2>
 
               <div>
-                <div class="music-tabs">
+                <div class="tabs">
                   <template x-for="tab in musicTabs" :key="tab.id">
                     <button
                       type="button"
-                      class="music-tab"
+                      class="tab"
                       :aria-pressed="musicSection === tab.id"
                       @click="musicSection = tab.id"
                       x-text="tab.label"
@@ -187,7 +187,7 @@
                     <div class="music-links">
                       <a
                         href="https://crushcurl.bandcamp.com/album/physical-medium"
-                        class="music-link"
+                        class="screen-link"
                         target="_blank"
                         rel="noopener"
                         >Bandcamp</a
@@ -195,7 +195,7 @@
 
                       <a
                         href="https://open.spotify.com/album/5SaRoDqbGE9sOW8gXlZTdk?si=B5t9A5GvTtWkpgft5DUWVg"
-                        class="music-link"
+                        class="screen-link"
                         target="_blank"
                         rel="noopener"
                         >Spotify</a
@@ -203,7 +203,7 @@
 
                       <a
                         href="https://music.apple.com/us/album/physical-medium-ep/1715501907"
-                        class="music-link"
+                        class="screen-link"
                         target="_blank"
                         rel="noopener"
                         >Apple Music</a
@@ -225,7 +225,7 @@
                     <div class="music-links">
                       <a
                         href="https://crushcurl.bandcamp.com/album/live-from-double-round"
-                        class="music-link"
+                        class="screen-link"
                         target="_blank"
                         rel="noopener"
                         >Bandcamp</a
@@ -259,47 +259,88 @@
               ></a>
             </div>
 
-            <div x-show="page === 'video'" class="display-inset">
+            <div
+              x-show="page === 'video'"
+              x-data="videoPlayer"
+              @radio-play.window="pause()"
+            >
               <h2>Video</h2>
-              <iframe
-                width="560"
-                height="315"
-                loading="lazy"
-                src="https://www.youtube.com/embed/HUsFzNKJziw?si=I2Tr9AGZNtmPGVPf"
-                title="YouTube video player"
-                frameborder="0"
-                allow="
-                  accelerometer;
-                  autoplay;
-                  clipboard-write;
-                  encrypted-media;
-                  gyroscope;
-                  picture-in-picture;
-                  web-share;
-                "
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-              ></iframe>
 
-              <iframe
-                width="560"
-                height="315"
-                loading="lazy"
-                src="https://www.youtube.com/embed/DMfvvahTlcY?si=YkfzUTw6u2q5hKOO"
-                title="YouTube video player"
-                frameborder="0"
-                allow="
-                  accelerometer;
-                  autoplay;
-                  clipboard-write;
-                  encrypted-media;
-                  gyroscope;
-                  picture-in-picture;
-                  web-share;
-                "
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-              ></iframe>
+              <div class="tabs">
+                <template x-for="v in videos" :key="v.id">
+                  <button
+                    type="button"
+                    class="tab"
+                    :aria-pressed="video.id === v.id"
+                    @click="select(v)"
+                    x-text="v.label"
+                    x-sound="hi75-soft"
+                  ></button>
+                </template>
+              </div>
+
+              <div class="video-content">
+                <!-- one player for every tab, app.js swaps the video -->
+                <iframe
+                  x-ref="player"
+                  class="video-player"
+                  width="560"
+                  height="315"
+                  loading="lazy"
+                  src="https://www.youtube.com/embed/HUsFzNKJziw?enablejsapi=1&controls=0&rel=0&playsinline=1"
+                  title="YouTube video player"
+                  frameborder="0"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+
+                <div class="video-controls">
+                  <button
+                    type="button"
+                    class="video-play"
+                    :disabled="!ready"
+                    @click="toggle()"
+                    x-text="playing ? 'Pause' : 'Play'"
+                    x-sound="hi75-soft"
+                  ></button>
+
+                  <input
+                    type="range"
+                    class="video-seek"
+                    aria-label="Seek"
+                    min="0"
+                    step="1"
+                    :max="duration"
+                    :value="time"
+                    :disabled="!duration"
+                    :aria-valuetext="formatTime(time)"
+                    :style="{ '--played': `${duration ? (time / duration) * 100 : 0}%` }"
+                    @input="scrub($event.target.value)"
+                    @change="seek($event.target.value)"
+                  />
+
+                  <span
+                    x-text="`${formatTime(time)}/${formatTime(duration)}`"
+                  ></span>
+                </div>
+
+                <a
+                  :href="`https://www.youtube.com/watch?v=${video.id}`"
+                  class="screen-link"
+                  target="_blank"
+                  rel="noopener"
+                  >Watch on YouTube</a
+                >
+              </div>
             </div>
 
             <div x-show="page === 'social'" class="display-inset">
@@ -671,7 +712,11 @@
         </div>
       </div>
 
-      <div class="control-row-3" x-data="audio">
+      <div
+        class="control-row-3"
+        x-data="audio"
+        @video-play.window="switches[0] && toggleAudio()"
+      >
         <!-- knobs -->
         <template x-for="label in knobs" :key="label">
           <div class="knob-wrapper">

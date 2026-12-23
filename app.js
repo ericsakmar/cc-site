@@ -112,6 +112,155 @@ document.addEventListener("alpine:init", () => {
     };
   });
 
+  // https://developers.google.com/youtube/iframe_api_reference
+  Alpine.data("videoPlayer", () => {
+    const videos = [
+      { id: "HUsFzNKJziw", label: "Double Round" },
+      { id: "DMfvvahTlcY", label: "Live at Bottlerocket" },
+    ];
+
+    // kept out of the returned object so alpine doesn't wrap it in a proxy
+    let player, timer;
+    let cueing = false;
+    let playWhenCued = false;
+
+    return {
+      videos,
+      video: videos[0],
+      ready: false,
+      playing: false,
+      scrubbing: false,
+      time: 0,
+      duration: 0,
+
+      init() {
+        const onPageChange = (page) => {
+          if (page === "video") {
+            this.loadPlayer();
+          } else {
+            this.pause();
+          }
+        };
+
+        onPageChange(this.page);
+        this.$watch("page", onPageChange);
+
+        Alpine.effect(() => {
+          const { volume } = Alpine.store("audio-controls");
+          if (this.ready) player.setVolume(volume * 100);
+        });
+      },
+
+      // waits for the first visit to the video page
+      loadPlayer() {
+        if (player) return;
+
+        const create = () => {
+          player = new YT.Player(this.$refs.player, {
+            events: {
+              onReady: () => {
+                this.ready = true;
+                this.duration = player.getDuration();
+                // in case the tab changed while loading
+                if (this.video !== this.videos[0]) this.select(this.video);
+              },
+              onStateChange: (e) => this.onStateChange(e.data),
+            },
+          });
+        };
+
+        if (window.YT?.Player) {
+          create();
+        } else if (!window.onYouTubeIframeAPIReady) {
+          window.onYouTubeIframeAPIReady = create;
+          const script = document.createElement("script");
+          script.src = "https://www.youtube.com/iframe_api";
+          document.head.append(script);
+        }
+      },
+
+      onStateChange(state) {
+        const { PLAYING, BUFFERING, CUED } = YT.PlayerState;
+
+        if (state === CUED) {
+          cueing = false;
+          if (playWhenCued) player.playVideo();
+          playWhenCued = false;
+        }
+
+        // buffering happens mid-play, so leave the button alone
+        if (state !== BUFFERING) this.playing = state === PLAYING;
+
+        clearInterval(timer);
+        this.tick();
+
+        if (state === PLAYING) {
+          timer = setInterval(() => this.tick(), 250);
+          this.$dispatch("video-play"); // turns off the radio
+        }
+      },
+
+      tick() {
+        this.duration = player.getDuration() || 0;
+        if (!this.scrubbing) this.time = player.getCurrentTime() || 0;
+      },
+
+      select(video) {
+        clearInterval(timer);
+        this.video = video;
+        this.playing = false;
+        this.time = 0;
+        this.duration = 0;
+        if (this.ready) {
+          cueing = true;
+          playWhenCued = false;
+          player.cueVideoById(video.id);
+        }
+      },
+
+      toggle() {
+        if (this.playing) {
+          this.pause();
+        } else if (cueing) {
+          // youtube ignores playVideo until it's done cueing
+          playWhenCued = true;
+        } else {
+          player.playVideo();
+        }
+      },
+
+      pause() {
+        if (!this.ready) return;
+        playWhenCued = false;
+        // don't wait for youtube to report back, it can lag while buffering
+        this.playing = false;
+        player.pauseVideo();
+      },
+
+      // while dragging, just move the bar
+      scrub(seconds) {
+        this.scrubbing = true;
+        this.time = Number(seconds);
+      },
+
+      seek(seconds) {
+        this.scrubbing = false;
+        this.time = Number(seconds);
+        player.seekTo(this.time, true);
+      },
+
+      formatTime(seconds) {
+        const s = Math.floor(seconds);
+        const pad = (n) => String(n).padStart(2, "0");
+        const h = Math.floor(s / 3600);
+        const m = Math.floor(s / 60) % 60;
+        return h
+          ? `${h}:${pad(m)}:${pad(s % 60)}`
+          : `${m}:${pad(s % 60)}`;
+      },
+    };
+  });
+
   Alpine.data("audio", () => {
     const files = [
       "sounds/soos-drums.mp3",
@@ -242,6 +391,7 @@ document.addEventListener("alpine:init", () => {
         if (this.switches[0] === false) {
           // play
           this.switches[0] = true;
+          this.$dispatch("radio-play"); // pauses the video
 
           await this.initAudio();
 

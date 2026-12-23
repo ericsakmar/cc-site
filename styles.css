@@ -180,13 +180,13 @@ img {
 }
 
 /* outlined tabs sitting on a baseline, like the line art on the other screens */
-.music-tabs {
+.tabs {
   display: flex;
   margin: 0 1rem 2rem;
   border-bottom: 2px solid var(--screen-dim);
 }
 
-.music-tab {
+.tab {
   flex: 1;
   margin-bottom: -2px;
   padding: 0.75rem 0.5rem;
@@ -202,18 +202,18 @@ img {
   cursor: inherit;
 }
 
-.music-tab:hover,
-.music-tab:focus-visible {
+.tab:hover,
+.tab:focus-visible {
   color: var(--screen);
 }
 
-.music-tab:focus-visible {
+.tab:focus-visible {
   outline: 2px solid var(--screen);
   outline-offset: -6px;
 }
 
 /* open at the bottom so it joins up with the content */
-.music-tab[aria-pressed="true"] {
+.tab[aria-pressed="true"] {
   color: var(--screen);
   border-color: var(--screen-dim);
   border-bottom-color: black;
@@ -239,12 +239,101 @@ img {
   filter: none;
 }
 
+.video-content {
+  margin: 0 1rem;
+  font-size: 0.7rem;
+  font-family: "Press Start 2P", cursive;
+}
+
+.video-player {
+  box-sizing: border-box;
+  border: 2px solid var(--screen-dim);
+  box-shadow: 0 0 28px rgb(from var(--screen-glow) r g b / 0.4);
+}
+
+/* beats the default iframe spacing, the controls sit right below */
+.display-content .video-player[src] {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.video-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.video-play {
+  width: 5rem;
+  padding: 0.5rem 0;
+  font: inherit;
+  text-transform: inherit;
+  text-shadow: inherit;
+  color: var(--screen);
+  background: none;
+  border: 2px solid var(--screen-dim);
+  cursor: inherit;
+}
+
+.video-play:hover,
+.video-play:focus-visible {
+  border-color: var(--screen);
+}
+
+.video-play:disabled {
+  color: var(--screen-dim);
+  border-color: var(--screen-dim);
+}
+
+.video-seek {
+  flex: 1;
+  min-width: 0;
+  height: 1rem;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(
+      to right,
+      var(--screen) var(--played, 0%),
+      var(--screen-dim) 0
+    )
+    center / 100% 4px no-repeat;
+  cursor: inherit;
+}
+
+.video-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 8px;
+  height: 16px;
+  background: var(--screen);
+  box-shadow: 0 0 12px var(--screen-glow);
+}
+
+.video-seek::-moz-range-thumb {
+  width: 8px;
+  height: 16px;
+  border: none;
+  border-radius: 0;
+  background: var(--screen);
+  box-shadow: 0 0 12px var(--screen-glow);
+}
+
+.video-play:focus-visible,
+.video-seek:focus-visible {
+  outline: 2px solid var(--screen);
+  outline-offset: 2px;
+}
+
+.video-content .screen-link {
+  margin-top: 0.25rem;
+  font-size: inherit;
+}
+
 .music-links {
   margin-top: 2rem;
 }
 
 /* dim until hovered, same as the inactive tabs */
-.music-link {
+.screen-link {
   display: inline-block;
   padding: 0.5rem;
   font-size: 0.75rem;
@@ -253,7 +342,7 @@ img {
 }
 
 /* pixel arrow, since the font doesn't have one */
-.music-link::after {
+.screen-link::after {
   content: "";
   display: inline-block;
   width: 0.875em;
@@ -264,12 +353,12 @@ img {
     center / 100% 100% no-repeat;
 }
 
-.music-link:hover,
-.music-link:focus-visible {
+.screen-link:hover,
+.screen-link:focus-visible {
   color: var(--screen);
 }
 
-.music-link:focus-visible {
+.screen-link:focus-visible {
   outline: 2px solid var(--screen);
 }
 
