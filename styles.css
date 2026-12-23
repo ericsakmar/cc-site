@@ -1,3 +1,9 @@
+:root {
+  --screen: #ffb32e;
+  --screen-dim: #b87514;
+  --screen-glow: rgb(255 150 20 / 0.6);
+}
+
 html {
   cursor:
     url(images/hand_cursor_128.png) 96 0,
@@ -76,14 +82,20 @@ img {
 
 .display-content {
   position: absolute;
-  top: 14%;
+  /* padding leaves headroom so the heading glow isn't clipped */
+  top: calc(14% - 2rem);
+  padding-top: 2rem;
   right: 10%;
   bottom: 14%;
   left: 10%;
   overflow-y: auto;
-  scrollbar-color: #1a9b74 transparent;
-  color: #4dffb8;
-  text-shadow: 0 0 8px rgb(77 255 184 / 0.6);
+  scrollbar-color: var(--screen-dim) transparent;
+  color: var(--screen);
+  /* tight halo, then a wide soft bloom */
+  text-shadow:
+    0 0 6px var(--screen-glow),
+    0 0 18px var(--screen-glow),
+    0 0 40px var(--screen-glow);
   text-align: center;
   font-size: 3rem;
   text-transform: uppercase;
@@ -171,7 +183,7 @@ img {
 .music-tabs {
   display: flex;
   margin: 0 1rem 2rem;
-  border-bottom: 2px solid #1a9b74;
+  border-bottom: 2px solid var(--screen-dim);
 }
 
 .music-tab {
@@ -183,27 +195,27 @@ img {
   line-height: 1.5;
   text-transform: inherit;
   text-shadow: inherit;
-  color: #1a9b74;
+  color: var(--screen-dim);
   background: none;
   border: 2px solid transparent;
-  border-bottom-color: #1a9b74;
+  border-bottom-color: var(--screen-dim);
   cursor: inherit;
 }
 
 .music-tab:hover,
 .music-tab:focus-visible {
-  color: #4dffb8;
+  color: var(--screen);
 }
 
 .music-tab:focus-visible {
-  outline: 2px solid #4dffb8;
+  outline: 2px solid var(--screen);
   outline-offset: -6px;
 }
 
 /* open at the bottom so it joins up with the content */
 .music-tab[aria-pressed="true"] {
-  color: #4dffb8;
-  border-color: #1a9b74;
+  color: var(--screen);
+  border-color: var(--screen-dim);
   border-bottom-color: black;
 }
 
@@ -215,7 +227,16 @@ img {
 .music-cover {
   width: 250px;
   height: 250px;
-  border: 2px solid #1a9b74;
+  border: 2px solid var(--screen-dim);
+  box-shadow: 0 0 28px rgb(from var(--screen-glow) r g b / 0.4);
+  /* tinted to match the screen, full color when you go to play it */
+  filter: sepia(0.5) brightness(0.85);
+  transition: filter 0.3s;
+}
+
+.music-cover:hover,
+.music-cover:focus {
+  filter: none;
 }
 
 .music-links {
@@ -227,7 +248,7 @@ img {
   display: inline-block;
   padding: 0.5rem;
   font-size: 0.75rem;
-  color: #1a9b74;
+  color: var(--screen-dim);
   text-decoration: none;
 }
 
@@ -245,11 +266,11 @@ img {
 
 .music-link:hover,
 .music-link:focus-visible {
-  color: #4dffb8;
+  color: var(--screen);
 }
 
 .music-link:focus-visible {
-  outline: 2px solid #4dffb8;
+  outline: 2px solid var(--screen);
 }
 
 .button-link {
@@ -258,7 +279,7 @@ img {
   padding: 0.5rem 1rem;
   display: inline-block;
   text-decoration: none;
-  background-color: #4dffb8;
+  background-color: var(--screen);
   color: black;
 }
 
