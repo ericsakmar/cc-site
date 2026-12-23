@@ -167,6 +167,16 @@ img {
   pointer-events: none;
 }
 
+.button-link {
+  font-size: 1rem;
+  font-family: "Press Start 2P", cursive;
+  padding: 0.5rem 1rem;
+  display: inline-block;
+  text-decoration: none;
+  background-color: #4dffb8;
+  color: black;
+}
+
 .nav {
   display: flex;
   flex-direction: column;
