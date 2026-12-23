@@ -65,7 +65,7 @@ img {
 
 .display h2 {
   margin-top: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
   font-family: "Press Start 2P", cursive;
   font-size: 1.5rem;
 }
@@ -77,9 +77,10 @@ img {
   bottom: 14%;
   left: 10%;
   overflow-y: auto;
-  color: white;
+  scrollbar-color: #1a9b74 transparent;
+  color: #4dffb8;
+  text-shadow: 0 0 8px rgb(77 255 184 / 0.6);
   text-align: center;
-
   font-size: 3rem;
   text-transform: uppercase;
 }
