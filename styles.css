@@ -236,20 +236,25 @@ img {
   align-items: flex-end;
 }
 
+.switches img {
+  display: block;
+}
+
 .switch-on {
-  transform: rotate(0deg);
+  transform: none;
 }
 
 .switch-off {
-  transform: rotate(180deg) translateY(6.2%);
+  transform: rotate(180deg);
+  transform-origin: 50% 49.148%;
 }
 
 .switch-on-3 {
-  transform: rotate(0deg) translateY(-1.45%);
+  transform: translateY(-1.7045%);
 }
 
 .switch-off-3 {
-  transform: rotate(180deg) translateY(4.6%);
+  transform: rotate(180deg);
 }
 
 .switch-labels {
