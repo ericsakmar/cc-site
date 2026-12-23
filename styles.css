@@ -59,6 +59,10 @@ img {
   background-color: black;
 }
 
+.display > img {
+  display: block;
+}
+
 .display-background {
   opacity: 0.5;
 }
