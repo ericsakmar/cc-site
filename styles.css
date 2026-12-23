@@ -56,6 +56,18 @@ img {
 
 .display {
   position: relative;
+  background-color: black;
+}
+
+.display-background {
+  opacity: 0.5;
+}
+
+.display h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-family: "Press Start 2P", cursive;
+  font-size: 1.5rem;
 }
 
 .display-content {
