@@ -227,7 +227,7 @@ img {
 .music-cover {
   width: 250px;
   height: 250px;
-  border: 2px solid var(--screen-dim);
+  border: none;
   box-shadow: 0 0 28px rgb(from var(--screen-glow) r g b / 0.4);
   /* tinted to match the screen, full color when you go to play it */
   filter: sepia(0.5) brightness(0.85);
@@ -246,8 +246,7 @@ img {
 }
 
 .video-player {
-  box-sizing: border-box;
-  border: 2px solid var(--screen-dim);
+  border: none;
   box-shadow: 0 0 28px rgb(from var(--screen-glow) r g b / 0.4);
 }
 
