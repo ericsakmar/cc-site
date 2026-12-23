@@ -1,5 +1,8 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+// same width that turns on phone.css
+const phone = window.matchMedia("(max-width: 999px)");
+
 const KNOB_MIN = -135;
 const KNOB_MAX = 135;
 
@@ -109,6 +112,47 @@ document.addEventListener("alpine:init", () => {
         { id: "live-from-double-round", label: "Live from Double Round" },
       ],
       knobs: ["Vol", "Filt", "Wave"],
+      navStuck: false,
+
+      init() {
+        // links straight to a page, like /#shows
+        if (phone.matches && this.page !== "home") {
+          this.$nextTick(() => this.scrollToPage("instant"));
+        }
+      },
+
+      changePage() {
+        this.page = location.hash.slice(1) || "home";
+        if (phone.matches) this.scrollToPage();
+      },
+
+      // on phones the pages are stacked up, so the buttons scroll to them
+      scrollToPage(behavior = "auto") {
+        if (this.page === "home") {
+          window.scrollTo({ top: 0, behavior });
+        } else {
+          document
+            .querySelector(`[data-page="${this.page}"]`)
+            ?.scrollIntoView({ behavior });
+        }
+      },
+
+      // and scrolling lights up the button for whatever you're looking at
+      followScroll() {
+        const screens = [...document.querySelectorAll("[data-page]")];
+
+        // laptops only show one at a time, so there's nothing to follow
+        if (screens.some((s) => !s.offsetParent)) return;
+
+        this.navStuck = this.$refs.nav.getBoundingClientRect().top <= 0;
+
+        for (const screen of screens) {
+          const { top } = screen.getBoundingClientRect();
+          if (screen.dataset.page === "home" || top < window.innerHeight * 0.4) {
+            this.page = screen.dataset.page;
+          }
+        }
+      },
     };
   });
 
@@ -134,16 +178,14 @@ document.addEventListener("alpine:init", () => {
       duration: 0,
 
       init() {
-        const onPageChange = (page) => {
-          if (page === "video") {
+        // changing pages hides it on laptops, on phones you scroll past it
+        new IntersectionObserver((entries) => {
+          if (entries.at(-1).isIntersecting) {
             this.loadPlayer();
           } else {
             this.pause();
           }
-        };
-
-        onPageChange(this.page);
-        this.$watch("page", onPageChange);
+        }).observe(this.$el);
 
         Alpine.effect(() => {
           const { volume } = Alpine.store("audio-controls");
@@ -151,7 +193,7 @@ document.addEventListener("alpine:init", () => {
         });
       },
 
-      // waits for the first visit to the video page
+      // waits for the first time you see it
       loadPlayer() {
         if (player) return;
 
@@ -464,7 +506,10 @@ document.addEventListener("alpine:init", () => {
     const animatedSrc = evaluate(expression);
 
     const update = () => {
-      if (reduceMotion.matches) {
+      // phones don't have the gauge or wires, so skip those downloads
+      const hidden = getComputedStyle(el.parentElement).display === "none";
+
+      if (reduceMotion.matches || hidden) {
         el.src = staticSrc;
         return;
       }
@@ -477,6 +522,10 @@ document.addEventListener("alpine:init", () => {
 
     update();
     reduceMotion.addEventListener("change", update);
-    cleanup(() => reduceMotion.removeEventListener("change", update));
+    phone.addEventListener("change", update);
+    cleanup(() => {
+      reduceMotion.removeEventListener("change", update);
+      phone.removeEventListener("change", update);
+    });
   });
 });

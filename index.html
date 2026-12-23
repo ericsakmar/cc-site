@@ -53,6 +53,7 @@
 
     <!-- styles -->
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./phone.css" media="(max-width: 999px)" />
 
     <style>
       [x-cloak] {
@@ -95,7 +96,8 @@
       x-data="controlGrid"
       class="control-grid"
       x-cloak
-      @hashchange.window="page = location.hash.slice(1) || 'home'"
+      @hashchange.window="changePage()"
+      @scroll.window="followScroll()"
     >
       <div class="control-row-1">
         <div class="rocket">
@@ -109,6 +111,7 @@
         <div class="gauge">
           <img
             src="images/gauge-still.webp"
+            loading="lazy"
             x-animated="'images/gauge-loop.webp'"
             alt="Gauge"
           />
@@ -123,6 +126,7 @@
         <div class="wires">
           <img
             src="images/wire_panel_static.png"
+            loading="lazy"
             x-animated="'images/wire_panel_loop.webp'"
             alt="Display"
           />
@@ -133,6 +137,7 @@
             src="images/main-panel-still.webp"
             x-animated="'images/wave_sequence_loop_clean.webp'"
             x-show="page === 'home'"
+            data-page="home"
             alt="Display"
           />
 
@@ -144,7 +149,7 @@
           />
 
           <div class="display-content">
-            <div x-show="page === 'music'">
+            <div x-show="page === 'music'" class="screen" data-page="music">
               <h2>Music</h2>
 
               <div>
@@ -236,7 +241,7 @@
               </div>
             </div>
 
-            <div x-show="page === 'shows'">
+            <div x-show="page === 'shows'" class="screen" data-page="shows">
               <h2>Shows</h2>
 
               <p>Coming soon!</p>
@@ -254,6 +259,8 @@
 
             <div
               x-show="page === 'video'"
+              class="screen"
+              data-page="video"
               x-data="videoPlayer"
               @radio-play.window="pause()"
             >
@@ -328,7 +335,11 @@
               </div>
             </div>
 
-            <div x-show="page === 'social'" class="display-inset">
+            <div
+              x-show="page === 'social'"
+              class="screen display-inset"
+              data-page="social"
+            >
               <h2>Social</h2>
 
               <blockquote
@@ -639,7 +650,13 @@
           <img src="images/wave_frame_overlay.png" class="display-overlay" />
         </div>
 
-        <div class="nav">
+        <!-- tapping the same button twice doesn't count as a hashchange -->
+        <div
+          class="nav"
+          x-ref="nav"
+          :class="{ 'nav-stuck': navStuck }"
+          @click="$event.target.closest('a')?.hash === location.hash && changePage()"
+        >
           <a href="#home" class="nav-item" x-sound="hi75-soft">
             <div
               class="nav-button"
@@ -805,7 +822,7 @@
           </div>
         </div>
 
-        <div>
+        <div class="logo">
           <img src="images/crush_curl_logo.png" alt="Band Logo" />
         </div>
       </div>
