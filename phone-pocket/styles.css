@@ -59,30 +59,33 @@ img {
 
 /* ---- the screen ---- */
 
+/* a bit taller than it was drawn (1044), so there's more room to read */
 .display {
   position: relative;
-  height: calc(1044 * var(--px));
+  height: calc(1250 * var(--px));
   overflow: hidden;
   background: black;
-  transition: height 0.35s ease-out;
 }
 
-/* pull the screen taller when there's something to read */
-.display-tall {
-  height: max(1044 * var(--px), 100svh - 580 * var(--px));
-}
-
+/*
+  these pictures are still square and have the square frame baked in. the mask
+  keeps only what's inside the glass, so the old frame doesn't show up in the
+  middle of the taller one
+*/
 .wave,
 .display-background {
   position: absolute;
-  top: 0;
+  top: calc(103 * var(--px));
   left: 0;
   width: 100%;
+  mask:
+    url("/images/wave_frame_overlay.png") 0 0 / 100% 100%,
+    linear-gradient(black, black);
+  mask-composite: exclude;
 }
 
 .display-background {
   opacity: 0.4;
-  mask-image: linear-gradient(black 55%, transparent 80%);
 }
 
 /* the corners stay put and only the straight-ish bits stretch */
@@ -128,6 +131,12 @@ img {
   aspect-ratio: 16 / 9;
 }
 
+/* instagram insists on 326px, but it's fine a bit skinnier */
+.instagram-media {
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
 .button-link {
   display: inline-block;
   margin-bottom: 0.75rem;
@@ -171,7 +180,6 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .static { animation: none; }
-  .display { transition: none; }
 }
 
 /* ---- buttons ---- */

@@ -134,7 +134,7 @@
           </div>
         </div>
 
-        <div class="display" :class="{ 'display-tall': !['home', 'social'].includes(page) }">
+        <div class="display">
           <img
             class="wave"
             src="/images/main-panel-still.webp"
@@ -220,16 +220,22 @@
               ></iframe>
             </div>
 
-            <!-- the instagram embed won't go narrower than 326px, so just a link -->
             <div x-show="page === 'social'">
               <h2>Social</h2>
-              <a
-                class="button-link"
-                href="https://www.instagram.com/crushcurl/"
-                target="_blank"
-                rel="noopener"
-                >@crushcurl</a
+              <blockquote
+                class="instagram-media"
+                data-instgrm-permalink="https://www.instagram.com/crushcurl/"
+                data-instgrm-version="14"
               >
+                <a
+                  class="button-link"
+                  href="https://www.instagram.com/crushcurl/"
+                  target="_blank"
+                  rel="noopener"
+                  >@crushcurl</a
+                >
+              </blockquote>
+              <script async src="https://www.instagram.com/embed.js"></script>
             </div>
           </div>
 
