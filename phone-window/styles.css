@@ -1,0 +1,89 @@
+/*
+  window: the machine doesn't change at all. this loads after the real
+  styles.css, and your phone is just a little window you slide around on it.
+*/
+:root {
+  --zoom: 0.85;
+}
+
+body {
+  margin: 0;
+}
+
+.phone {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.window {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+}
+
+/* the dots live here instead of on the body so they move with everything else.
+   zoom does the art, the dots and the labels all at once so nothing drifts */
+.control-grid {
+  zoom: var(--zoom);
+  margin: 0;
+  padding: 60px;
+  background-image: url("/images/bg_tile.png");
+}
+
+/* the nav used to live here. without the gap the screen grows to fill it, and
+   then it's a different scale than everything else */
+.control-row-2 {
+  padding-right: 114px;
+}
+
+/* WAVE SEQUENCE sits a touch left of center, so aim there */
+.display {
+  scroll-margin-left: 20px;
+}
+
+/* the screen is wider than the phone, so keep the words in the part you can see */
+.display-content {
+  left: calc(50% - 10px);
+  right: auto;
+  width: min(100vw - 36px, 480px);
+
+  /* un-zoom this part. safari draws iframes wrong inside a zoom */
+  zoom: calc(1 / var(--zoom));
+  translate: -50% 0;
+  scrollbar-width: none;
+}
+
+.display-inset {
+  padding: 0;
+}
+
+.display-content iframe {
+  max-width: 100%;
+}
+
+.display-content .instagram-media {
+  margin: 0 auto !important;
+}
+
+.button-link {
+  margin-bottom: 0.75rem;
+}
+
+/* the buttons came off the machine and got their own strip */
+.nav {
+  zoom: var(--zoom);
+  flex-direction: row;
+  justify-content: space-evenly;
+  gap: 0;
+  padding: 12px 0 calc(8px + env(safe-area-inset-bottom));
+  border-top: 2px solid #17120f;
+  background-image: url("/images/bg_tile.png");
+}
+
+.nav-button img {
+  width: 74px;
+}

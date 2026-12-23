@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>Crush Curl (window)</title>
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/images/favicon.ico" sizes="any" />
+
+    <!-- fontz -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- the real styles, then a few changes on top -->
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/phone-window/styles.css" />
+    <style>
+      [x-cloak] {
+        display: none !important;
+      }
+    </style>
+
+    <script type="module">
+      import {
+        wireUp,
+        load,
+        press,
+      } from "https://cdn.jsdelivr.net/npm/button-sounds/+esm";
+
+      load("ergo-mx");
+
+      document.addEventListener("alpine:init", () => {
+        Alpine.directive("sound", (el, { expression }) => {
+          wireUp(el, expression);
+        });
+
+        Alpine.directive("knob-sound", (el) => {
+          el.addEventListener("knob-change", () => press("ergo-mx"));
+        });
+      });
+    </script>
+
+    <!-- app.js looks for sounds/ next to the page, but we're one folder down -->
+    <script>
+      const plainFetch = window.fetch;
+      window.fetch = (url, ...rest) =>
+        plainFetch(String(url).startsWith("sounds/") ? "/" + url : url, ...rest);
+    </script>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"
+    ></script>
+    <script src="/app.js"></script>
+  </head>
+
+  <body>
+    <div
+      class="phone"
+      x-data="controlGrid"
+      x-cloak
+      @hashchange.window="page = location.hash.slice(1) || 'home'"
+    >
+      <div class="window">
+        <div class="control-grid">
+          <div class="control-row-1">
+            <div class="rocket">
+              <img
+                src="/images/top-left-panel-still.webp"
+                x-animated="'/images/top-left-panel-loop.webp'"
+                alt="Rocket"
+              />
+            </div>
+
+            <div class="gauge">
+              <img
+                src="/images/gauge-still.webp"
+                x-animated="'/images/gauge-loop.webp'"
+                alt="Gauge"
+              />
+            </div>
+
+            <div class="surface">
+              <img src="/images/dial.png" alt="Surface" />
+            </div>
+          </div>
+
+          <div class="control-row-2">
+            <div class="wires">
+              <img
+                src="/images/wire_panel_static.png"
+                x-animated="'/images/wire_panel_loop.webp'"
+                alt="Display"
+              />
+            </div>
+
+            <div class="display">
+              <img
+                src="/images/main-panel-still.webp"
+                x-animated="'/images/wave_sequence_loop_clean.webp'"
+                x-show="page === 'home'"
+                alt="Display"
+              />
+
+              <img
+                src="/images/main_panel.png"
+                alt="Display"
+                x-show="page !== 'home'"
+                class="display-background"
+              />
+
+              <div class="display-content">
+                <div x-show="page === 'music'">
+                  <h2>Music</h2>
+                  <iframe
+                    style="border: 0; width: 350px; height: 621px"
+                    loading="lazy"
+                    src="https://bandcamp.com/EmbeddedPlayer/album=399747668/size=large/bgcol=000000/linkcol=4dffb8/transparent=true/"
+                    seamless
+                    ><a href="https://crushcurl.bandcamp.com/album/physical-medium"
+                      >Physical Medium by Crush Curl</a
+                    ></iframe
+                  >
+
+                  <div class="music-links">
+                    <a
+                      href="https://open.spotify.com/artist/1pHtVjAlINWCwRctTBMUmZ?si=auv5Com5Q1K_G-JN2VElbw"
+                      class="button-link"
+                      target="_blank"
+                      rel="noopener"
+                      >Spotify</a
+                    >
+                    <a
+                      href="https://music.apple.com/us/artist/crush-curl/1713789466"
+                      class="button-link"
+                      target="_blank"
+                      rel="noopener"
+                      >Apple Music</a
+                    >
+                  </div>
+                </div>
+
+                <div x-show="page === 'shows'">
+                  <h2>Shows</h2>
+                  <script
+                    charset="utf-8"
+                    src="https://widgetv3.bandsintown.com/main.min.js"
+                  ></script>
+                  <a
+                    class="bit-widget-initializer"
+                    data-artist-name="id_15675534"
+                    data-app-id="9976320e2ed6e304edd45bf5a81b773a"
+                    data-display-past-dates="true"
+                    data-background-color="rgba(255,255,255,0)"
+                    data-text-color="rgba(77,255,184,1)"
+                    data-link-color="rgba(77,255,184,1)"
+                    data-link-text-color="rgba(0,0,0,1)"
+                    data-separator-color="rgba(77,255,184,0.25)"
+                    data-play-my-city-cta-bg-color="rgba(77,255,184,1)"
+                    data-play-my-city-cta-border-color="rgba(77,255,184,1)"
+                    data-play-my-city-cta-text-color="rgba(0,0,0,1)"
+                    data-bit-logo-color="rgba(77,255,184,1)"
+                  ></a>
+                </div>
+
+                <div x-show="page === 'video'" class="display-inset">
+                  <h2>Video</h2>
+                  <iframe
+                    width="560"
+                    height="315"
+                    loading="lazy"
+                    src="https://www.youtube.com/embed/HUsFzNKJziw?si=I2Tr9AGZNtmPGVPf"
+                    title="YouTube video player"
+                    frameborder="0"
+                    allow="
+                      accelerometer;
+                      autoplay;
+                      clipboard-write;
+                      encrypted-media;
+                      gyroscope;
+                      picture-in-picture;
+                      web-share;
+                    "
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+
+                  <iframe
+                    width="560"
+                    height="315"
+                    loading="lazy"
+                    src="https://www.youtube.com/embed/DMfvvahTlcY?si=YkfzUTw6u2q5hKOO"
+                    title="YouTube video player"
+                    frameborder="0"
+                    allow="
+                      accelerometer;
+                      autoplay;
+                      clipboard-write;
+                      encrypted-media;
+                      gyroscope;
+                      picture-in-picture;
+                      web-share;
+                    "
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+
+                <div x-show="page === 'social'" class="display-inset">
+                  <h2>Social</h2>
+
+                  <blockquote
+                    class="instagram-media"
+                    data-instgrm-permalink="https://www.instagram.com/crushcurl/"
+                    data-instgrm-version="14"
+                  >
+                    <a
+                      class="button-link"
+                      href="https://www.instagram.com/crushcurl/"
+                      target="_blank"
+                      rel="noopener"
+                      >@crushcurl</a
+                    >
+                  </blockquote>
+                  <script async src="https://www.instagram.com/embed.js"></script>
+                </div>
+              </div>
+
+              <!-- re-keyed on page change so the static animation replays -->
+              <template x-for="p in [page]" :key="p">
+                <div class="static"></div>
+              </template>
+
+              <div class="scanlines"></div>
+
+              <img src="/images/wave_frame_overlay.png" class="display-overlay" />
+            </div>
+          </div>
+
+          <div class="control-row-3" x-data="audio">
+            <!-- knobs -->
+            <template x-for="label in knobs" :key="label">
+              <div class="knob-wrapper">
+                <div
+                  class="knob"
+                  x-data="knob(label)"
+                  :class="{ 'knob-dragging': dragging }"
+                  role="slider"
+                  :aria-label="label"
+                  aria-valuemin="-135"
+                  aria-valuemax="135"
+                  :aria-valuenow="Math.round(angle)"
+                  tabindex="0"
+                  @pointerdown="start($event)"
+                  @pointermove="move($event)"
+                  @pointerup="end()"
+                  @pointercancel="end()"
+                  @wheel.prevent="turn($event.deltaY < 0 ? step : -step)"
+                  @keydown.arrow-up.prevent="turn(step)"
+                  @keydown.arrow-right.prevent="turn(step)"
+                  @keydown.arrow-down.prevent="turn(-step)"
+                  @keydown.arrow-left.prevent="turn(-step)"
+                  x-knob-sound="ergo-mx"
+                >
+                  <img
+                    class="knob-bg"
+                    src="/images/dial_base.png"
+                    alt=""
+                    draggable="false"
+                  />
+                  <img
+                    class="knob-fg"
+                    src="/images/dial_knob.png"
+                    alt=""
+                    draggable="false"
+                    :style="{ transform: 'rotate(' + angle + 'deg)' }"
+                  />
+                </div>
+                <div class="label label-brown" x-text="label"></div>
+              </div>
+            </template>
+
+            <!-- switches -->
+            <div class="switch-wrapper">
+              <div class="switches">
+                <div>
+                  <img src="/images/switch_left.png" alt="Switch Left" />
+                </div>
+
+                <div
+                  :class="switches[0] ? 'switch-on' : 'switch-off'"
+                  @click="toggleAudio()"
+                  x-sound="camera-latch"
+                >
+                  <img src="/images/switch_slot1.png" alt="Switch Slot 1" />
+                </div>
+
+                <div
+                  :class="switches[1] ? 'switch-on' : 'switch-off'"
+                  @click="toggleTrack(1)"
+                  x-sound="camera-latch"
+                >
+                  <img src="/images/switch_slot2.png" alt="Switch Slot 2" />
+                </div>
+
+                <div
+                  :class="switches[2] ? 'switch-on-3' : 'switch-off-3'"
+                  @click="toggleTrack(2)"
+                  x-sound="camera-latch"
+                >
+                  <img src="/images/switch_slot3.png" alt="Switch Slot 3" />
+                </div>
+
+                <div
+                  :class="switches[3] ? 'switch-on' : 'switch-off'"
+                  @click="toggleTrack(3)"
+                  x-sound="camera-latch"
+                >
+                  <img src="/images/switch_slot4.png" alt="Switch Slot 4" />
+                </div>
+
+                <div
+                  :class="switches[4] ? 'switch-on' : 'switch-off'"
+                  @click="toggleTrack(4)"
+                  x-sound="camera-latch"
+                >
+                  <img src="/images/switch_slot5.png" alt="Switch Slot 5" />
+                </div>
+
+                <div>
+                  <img src="/images/switch_right.png" alt="Switch Right" />
+                </div>
+              </div>
+
+              <div class="switch-labels">
+                <div class="label label-blue">Radio</div>
+                <div class="label label-blue">Drums</div>
+                <div class="label label-blue">sy1</div>
+                <div class="label label-blue">sy2</div>
+                <div class="label label-blue">Bass iv</div>
+              </div>
+            </div>
+
+            <div class="logo">
+              <img src="/images/crush_curl_logo.png" alt="Band Logo" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav">
+        <a href="#home" class="nav-item" x-sound="hi75-soft">
+          <div
+            class="nav-button"
+            :class="{ 'nav-button-active': page === 'home' }"
+          >
+            <img src="/images/button_green.png" alt="Home Button" />
+          </div>
+
+          <div class="label label-teal">Main</div>
+        </a>
+
+        <a href="#music" class="nav-item" x-sound="hi75-soft">
+          <div
+            class="nav-button"
+            :class="{ 'nav-button-active': page === 'music' }"
+          >
+            <img src="/images/button_cream.png" alt="Music Button" />
+          </div>
+
+          <div class="label label-teal">Music</div>
+        </a>
+
+        <a href="#shows" class="nav-item" x-sound="hi75-soft">
+          <div
+            class="nav-button"
+            :class="{ 'nav-button-active': page === 'shows' }"
+          >
+            <img src="/images/button_orange.png" alt="Contact Button" />
+          </div>
+
+          <div class="label label-teal">Shows</div>
+        </a>
+
+        <a href="#video" class="nav-item" x-sound="hi75-soft">
+          <div
+            class="nav-button"
+            :class="{ 'nav-button-active': page === 'video' }"
+          >
+            <img src="/images/button_green.png" alt="Video Button" />
+          </div>
+
+          <div class="label label-teal">Video</div>
+        </a>
+
+        <a href="#social" class="nav-item" x-sound="hi75-soft">
+          <div
+            class="nav-button"
+            :class="{ 'nav-button-active': page === 'social' }"
+          >
+            <img src="/images/button_yellow.png" alt="Contact Button" />
+          </div>
+
+          <div class="label label-teal">Social</div>
+        </a>
+      </div>
+    </div>
+
+    <script>
+      const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+      // slide the window over until this thing is in the middle of it
+      function lookAt(selector, how = "smooth") {
+        document.querySelector(selector).scrollIntoView({
+          behavior: calm.matches ? "instant" : how,
+          block: "center",
+          inline: "center",
+        });
+      }
+
+      // start on the logo, take a beat, then drift up to the screen
+      document.addEventListener("alpine:initialized", async () => {
+        await Promise.allSettled(
+          [...document.images].map((img) => img.decode()),
+        );
+
+        if (location.hash.length > 1) return lookAt(".display", "instant");
+
+        lookAt(".logo", "instant");
+        const drift = setTimeout(() => lookAt(".display"), 1400);
+
+        // unless they've already started poking around
+        addEventListener("pointerdown", () => clearTimeout(drift), { once: true });
+      });
+
+      // on click and not hashchange, so pressing the lit button brings you back
+      document.querySelectorAll(".nav-item").forEach((button) => {
+        button.addEventListener("click", () => lookAt(".display"));
+      });
+    </script>
+  </body>
+</html>
