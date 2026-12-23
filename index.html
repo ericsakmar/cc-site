@@ -149,29 +149,16 @@
 
               <div>
                 <div class="music-tabs">
-                  <button
-                    class="music-tab"
-                    :class="{ 'music-tab-active': musicSection === 'wave-sequence' }"
-                    @click="musicSection = 'wave-sequence'"
-                  >
-                    Wave Sequence
-                  </button>
-
-                  <button
-                    class="music-tab"
-                    :class="{ 'music-tab-active': musicSection === 'physical-medium' }"
-                    @click="musicSection = 'physical-medium'"
-                  >
-                    Physical Medium
-                  </button>
-
-                  <button
-                    class="music-tab"
-                    :class="{ 'music-tab-active': musicSection === 'live-from-double-round' }"
-                    @click="musicSection = 'live-from-double-round'"
-                  >
-                    Live from Double Round
-                  </button>
+                  <template x-for="tab in musicTabs" :key="tab.id">
+                    <button
+                      type="button"
+                      class="music-tab"
+                      :aria-pressed="musicSection === tab.id"
+                      @click="musicSection = tab.id"
+                      x-text="tab.label"
+                      x-sound="hi75-soft"
+                    ></button>
+                  </template>
                 </div>
 
                 <div class="music-content">
@@ -179,7 +166,7 @@
                     <img
                       src="/epk/CrushCurl_WaveSequence_Front.jpg"
                       alt="Wave Sequence Album Cover"
-                      style="width: 250px; height: 250px"
+                      class="music-cover"
                     />
 
                     <p>Coming soon!!</p>
@@ -187,7 +174,7 @@
 
                   <div x-show="musicSection === 'physical-medium'">
                     <iframe
-                      style="border: 0; width: 250px; height: 250px"
+                      class="music-cover"
                       src="https://bandcamp.com/EmbeddedPlayer/album=399747668/size=large/bgcol=ffffff/linkcol=0687f5/minimal=true/transparent=true/"
                       loading="lazy"
                       seamless
@@ -200,7 +187,7 @@
                     <div class="music-links">
                       <a
                         href="https://crushcurl.bandcamp.com/album/physical-medium"
-                        class="button-link"
+                        class="music-link"
                         target="_blank"
                         rel="noopener"
                         >Bandcamp</a
@@ -208,7 +195,7 @@
 
                       <a
                         href="https://open.spotify.com/album/5SaRoDqbGE9sOW8gXlZTdk?si=B5t9A5GvTtWkpgft5DUWVg"
-                        class="button-link"
+                        class="music-link"
                         target="_blank"
                         rel="noopener"
                         >Spotify</a
@@ -216,7 +203,7 @@
 
                       <a
                         href="https://music.apple.com/us/album/physical-medium-ep/1715501907"
-                        class="button-link"
+                        class="music-link"
                         target="_blank"
                         rel="noopener"
                         >Apple Music</a
@@ -226,7 +213,7 @@
 
                   <div x-show="musicSection === 'live-from-double-round'">
                     <iframe
-                      style="border: 0; width: 250px; height: 250px"
+                      class="music-cover"
                       src="https://bandcamp.com/EmbeddedPlayer/album=1619124639/size=large/bgcol=ffffff/linkcol=0687f5/minimal=true/transparent=true/"
                       loading="lazy"
                       seamless
@@ -238,7 +225,7 @@
                     <div class="music-links">
                       <a
                         href="https://crushcurl.bandcamp.com/album/live-from-double-round"
-                        class="button-link"
+                        class="music-link"
                         target="_blank"
                         rel="noopener"
                         >Bandcamp</a

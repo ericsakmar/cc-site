@@ -167,27 +167,44 @@ img {
   pointer-events: none;
 }
 
+/* outlined tabs sitting on a baseline, like the line art on the other screens */
 .music-tabs {
   display: flex;
-  flex-direction: row;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  margin-left: 1rem;
-  margin-right: 1rem;
+  margin: 0 1rem 2rem;
+  border-bottom: 2px solid #1a9b74;
 }
 
 .music-tab {
+  flex: 1;
+  margin-bottom: -2px;
+  padding: 0.75rem 0.5rem;
   font-family: "Press Start 2P", cursive;
-  font-size: 0.8rem;
-  background-color: transparent;
-  color: #4dffb8;
-  border: 1px solid #4dffb8;
-  padding: 0.5rem 1rem;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  text-transform: inherit;
+  text-shadow: inherit;
+  color: #1a9b74;
+  background: none;
+  border: 2px solid transparent;
+  border-bottom-color: #1a9b74;
+  cursor: inherit;
 }
 
-.music-tab-active {
-  background-color: #4dffb8;
-  color: black;
+.music-tab:hover,
+.music-tab:focus-visible {
+  color: #4dffb8;
+}
+
+.music-tab:focus-visible {
+  outline: 2px solid #4dffb8;
+  outline-offset: -6px;
+}
+
+/* open at the bottom so it joins up with the content */
+.music-tab[aria-pressed="true"] {
+  color: #4dffb8;
+  border-color: #1a9b74;
+  border-bottom-color: black;
 }
 
 .music-content {
@@ -195,8 +212,44 @@ img {
   font-family: "Press Start 2P", cursive;
 }
 
+.music-cover {
+  width: 250px;
+  height: 250px;
+  border: 2px solid #1a9b74;
+}
+
 .music-links {
   margin-top: 2rem;
+}
+
+/* dim until hovered, same as the inactive tabs */
+.music-link {
+  display: inline-block;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  color: #1a9b74;
+  text-decoration: none;
+}
+
+/* pixel arrow, since the font doesn't have one */
+.music-link::after {
+  content: "";
+  display: inline-block;
+  width: 0.875em;
+  height: 0.75em;
+  margin-left: 0.6em;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h6v5h-2v-3h-1v1h-1v1h-1v1h-1v1h-1v-1h0v-1h1v-1h1v-1h1v-1h-2z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+.music-link:hover,
+.music-link:focus-visible {
+  color: #4dffb8;
+}
+
+.music-link:focus-visible {
+  outline: 2px solid #4dffb8;
 }
 
 .button-link {

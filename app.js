@@ -103,6 +103,11 @@ document.addEventListener("alpine:init", () => {
     return {
       page: location.hash.slice(1) === "" ? "home" : location.hash.slice(1),
       musicSection: "wave-sequence",
+      musicTabs: [
+        { id: "wave-sequence", label: "Wave Sequence" },
+        { id: "physical-medium", label: "Physical Medium" },
+        { id: "live-from-double-round", label: "Live from Double Round" },
+      ],
       knobs: ["Vol", "Filt", "Wave"],
     };
   });
