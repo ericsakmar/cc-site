@@ -1,0 +1,305 @@
+/*
+  stack: pocket, but every page gets its own screen and you just scroll.
+
+  --px is one pixel of the original artwork. every size on the machine is a
+  multiple of it, so the pen lines and the paper grain all shrink together.
+  don't size any art without it!
+*/
+:root {
+  --px: calc(min(100vw, 480px) / 1124);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-image: url("/images/bg_tile.png");
+  background-size: calc(354 * var(--px));
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  height: auto;
+}
+
+.pocket {
+  width: calc(1044 * var(--px));
+  margin: 0 auto;
+  padding: calc(40 * var(--px)) 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(36 * var(--px));
+}
+
+/* the number is how wide each png really is */
+.logo img { width: calc(507 * var(--px)); }
+.dial img { width: calc(361 * var(--px)); }
+.rocket img { width: calc(1046 * var(--px)); }
+.nav-button img { width: calc(111 * var(--px)); }
+.knob-bg { width: calc(190 * var(--px)); }
+.knob-fg { width: calc(128 * var(--px)); }
+.switch img { width: calc(96 * var(--px)); }
+.switch-end-left { width: calc(18 * var(--px)); }
+.switch-end-right { width: calc(19 * var(--px)); }
+
+.top,
+.knobs {
+  display: flex;
+  justify-content: space-between;
+}
+
+.knobs {
+  align-items: center;
+}
+
+/* ---- the screen ---- */
+
+/*
+  as tall as whatever's in it, but never shorter than it was drawn. squashing
+  the frame puts a kink in the curve
+*/
+.display {
+  position: relative;
+  min-height: calc(1044 * var(--px));
+  padding: calc(175 * var(--px)) calc(112 * var(--px));
+  overflow: hidden;
+  background: black;
+  color: #4dffb8;
+  text-shadow: 0 0 8px rgb(77 255 184 / 0.6);
+  text-align: center;
+  text-transform: uppercase;
+
+  /* leaves room for the buttons when you jump to a screen */
+  scroll-margin-top: calc(76px + 24 * var(--px));
+}
+
+.display > * {
+  position: relative;
+}
+
+.display > .wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* faint wave behind the words. the mask trims off the frame that's baked into
+   the picture, otherwise it shows up in the middle of the taller screens */
+.display:not(.display-wave)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  opacity: 0.4;
+  background: url("/images/main_panel.png") 0 0 / 100% 100%;
+  mask:
+    url("/images/wave_frame_overlay.png") 0 0 / 100% 100%,
+    linear-gradient(black, black);
+  mask-composite: exclude;
+}
+
+/* the corners stay put and only the straight-ish bits stretch */
+.display > .display-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: calc(170 * var(--px)) solid transparent;
+  border-image: url("/images/wave_frame_overlay.png") 170 stretch;
+}
+
+.display h2 {
+  margin: 0 0 1.25rem;
+  font-family: "Press Start 2P", cursive;
+  font-size: 1.1rem;
+}
+
+.display iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  margin-bottom: 1rem;
+}
+
+/* the cover is square, then about 305px for the player and 5 songs */
+.bandcamp {
+  height: calc(820 * var(--px) + 305px);
+}
+
+.youtube {
+  aspect-ratio: 16 / 9;
+}
+
+/* instagram insists on 326px, but it's fine a bit skinnier */
+.instagram-media {
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.button-link {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.7rem;
+  text-decoration: none;
+  text-shadow: none;
+  background-color: #4dffb8;
+  color: black;
+}
+
+.display > .scanlines {
+  position: absolute;
+  inset: 5%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    transparent 0 2px,
+    rgb(0 0 0 / 0.08) 2px 4px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---- buttons ---- */
+
+/* follows you down the page */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  margin: 0 calc(-40 * var(--px));
+  padding: 6px calc(40 * var(--px)) 4px;
+  border: solid transparent;
+  border-width: 1px 0;
+}
+
+/* only needs edges once there's stuff sliding underneath it */
+.nav-stuck {
+  border-color: #17120f;
+  background-image: url("/images/bg_tile.png");
+  background-size: calc(354 * var(--px));
+}
+
+/* the buttons are tiny now, so the space around them is tappable too */
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 0;
+  text-decoration: none;
+}
+
+.nav-button {
+  position: relative;
+}
+
+.nav-button-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 40%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.6;
+  filter: blur(4px);
+}
+
+/* ---- labels ---- */
+
+.label {
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 0.625rem;
+  line-height: 1;
+  font-family: "Special Elite", cursive;
+  padding: 3px 3px 1px;
+  transform: rotate(random(-5deg, 5deg));
+}
+
+.label-blue { color: #e8e8e2; background-color: #2e3f5c; }
+.label-brown { color: #efe3d2; background-color: #4a3428; }
+.label-teal { color: #e6eee4; background-color: #2f5b58; }
+
+/* ---- knobs ---- */
+
+.knob-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.knob {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.knob:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.knob img {
+  pointer-events: none;
+}
+
+.knob-fg {
+  position: absolute;
+  left: 16.3%;
+  top: 15.5%;
+  transition: transform 0.15s ease-out;
+}
+
+.knob-dragging .knob-fg {
+  transition: none;
+}
+
+/* ---- switches ---- */
+
+.switches {
+  display: flex;
+  align-items: flex-end;
+}
+
+.switch-off {
+  transform: rotate(180deg);
+  transform-origin: 50% 49.148%;
+}
+
+/* the middle one was drawn a hair lower than the others */
+.switch-on-3 { transform: translateY(-1.7045%); }
+.switch-off-3 { transform: rotate(180deg); }
+
+.switch-labels {
+  display: flex;
+  margin: 0 calc(18 * var(--px));
+}
+
+.switch-labels .label {
+  width: calc(96 * var(--px));
+  font-size: 0.5rem;
+  padding-inline: 0;
+}
