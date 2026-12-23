@@ -85,6 +85,16 @@ img {
   text-transform: uppercase;
 }
 
+.display-inset {
+  padding: 0 3rem;
+}
+
+.display-content iframe[src*="youtube.com"] {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
 /* burst of tv static between pages, masked by the display overlay */
 .static {
   position: absolute;
