@@ -102,6 +102,7 @@ document.addEventListener("alpine:init", () => {
   Alpine.data("controlGrid", () => {
     return {
       page: location.hash.slice(1) === "" ? "home" : location.hash.slice(1),
+      musicSection: "wave-sequence",
       knobs: ["Vol", "Filt", "Wave"],
     };
   });

@@ -146,31 +146,106 @@
           <div class="display-content">
             <div x-show="page === 'music'">
               <h2>Music</h2>
-              <iframe
-                style="border: 0; width: 350px; height: 621px"
-                loading="lazy"
-                src="https://bandcamp.com/EmbeddedPlayer/album=399747668/size=large/bgcol=000000/linkcol=4dffb8/transparent=true/"
-                seamless
-                ><a href="https://crushcurl.bandcamp.com/album/physical-medium"
-                  >Physical Medium by Crush Curl</a
-                ></iframe
-              >
 
-              <div class="music-links">
-                <a
-                  href="https://open.spotify.com/artist/1pHtVjAlINWCwRctTBMUmZ?si=auv5Com5Q1K_G-JN2VElbw"
-                  class="button-link"
-                  target="_blank"
-                  rel="noopener"
-                  >Spotify</a
-                >
-                <a
-                  href="https://music.apple.com/us/artist/crush-curl/1713789466"
-                  class="button-link"
-                  target="_blank"
-                  rel="noopener"
-                  >Apple Music</a
-                >
+              <div>
+                <div class="music-tabs">
+                  <button
+                    class="music-tab"
+                    :class="{ 'music-tab-active': musicSection === 'wave-sequence' }"
+                    @click="musicSection = 'wave-sequence'"
+                  >
+                    Wave Sequence
+                  </button>
+
+                  <button
+                    class="music-tab"
+                    :class="{ 'music-tab-active': musicSection === 'physical-medium' }"
+                    @click="musicSection = 'physical-medium'"
+                  >
+                    Physical Medium
+                  </button>
+
+                  <button
+                    class="music-tab"
+                    :class="{ 'music-tab-active': musicSection === 'live-from-double-round' }"
+                    @click="musicSection = 'live-from-double-round'"
+                  >
+                    Live from Double Round
+                  </button>
+                </div>
+
+                <div class="music-content">
+                  <div x-show="musicSection === 'wave-sequence'">
+                    <img
+                      src="/epk/CrushCurl_WaveSequence_Front.jpg"
+                      alt="Wave Sequence Album Cover"
+                      style="width: 250px; height: 250px"
+                    />
+
+                    <p>Coming soon!!</p>
+                  </div>
+
+                  <div x-show="musicSection === 'physical-medium'">
+                    <iframe
+                      style="border: 0; width: 250px; height: 250px"
+                      src="https://bandcamp.com/EmbeddedPlayer/album=399747668/size=large/bgcol=ffffff/linkcol=0687f5/minimal=true/transparent=true/"
+                      loading="lazy"
+                      seamless
+                      ><a
+                        href="https://crushcurl.bandcamp.com/album/physical-medium"
+                        >Physical Medium by Crush Curl</a
+                      ></iframe
+                    >
+
+                    <div class="music-links">
+                      <a
+                        href="https://crushcurl.bandcamp.com/album/physical-medium"
+                        class="button-link"
+                        target="_blank"
+                        rel="noopener"
+                        >Bandcamp</a
+                      >
+
+                      <a
+                        href="https://open.spotify.com/album/5SaRoDqbGE9sOW8gXlZTdk?si=B5t9A5GvTtWkpgft5DUWVg"
+                        class="button-link"
+                        target="_blank"
+                        rel="noopener"
+                        >Spotify</a
+                      >
+
+                      <a
+                        href="https://music.apple.com/us/album/physical-medium-ep/1715501907"
+                        class="button-link"
+                        target="_blank"
+                        rel="noopener"
+                        >Apple Music</a
+                      >
+                    </div>
+                  </div>
+
+                  <div x-show="musicSection === 'live-from-double-round'">
+                    <iframe
+                      style="border: 0; width: 250px; height: 250px"
+                      src="https://bandcamp.com/EmbeddedPlayer/album=1619124639/size=large/bgcol=ffffff/linkcol=0687f5/minimal=true/transparent=true/"
+                      loading="lazy"
+                      seamless
+                      ><a
+                        href="https://crushcurl.bandcamp.com/album/live-from-double-round"
+                        >Live From Double Round by Crush Curl</a
+                      ></iframe
+                    >
+                    <div class="music-links">
+                      <a
+                        href="https://crushcurl.bandcamp.com/album/live-from-double-round"
+                        class="button-link"
+                        target="_blank"
+                        rel="noopener"
+                        >Bandcamp</a
+                      >
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 

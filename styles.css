@@ -167,6 +167,38 @@ img {
   pointer-events: none;
 }
 
+.music-tabs {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+.music-tab {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.8rem;
+  background-color: transparent;
+  color: #4dffb8;
+  border: 1px solid #4dffb8;
+  padding: 0.5rem 1rem;
+}
+
+.music-tab-active {
+  background-color: #4dffb8;
+  color: black;
+}
+
+.music-content {
+  font-size: 1rem;
+  font-family: "Press Start 2P", cursive;
+}
+
+.music-links {
+  margin-top: 2rem;
+}
+
 .button-link {
   font-size: 1rem;
   font-family: "Press Start 2P", cursive;
